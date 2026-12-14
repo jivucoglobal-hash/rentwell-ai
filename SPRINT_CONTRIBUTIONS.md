@@ -1,0 +1,46 @@
+# Sprint contributions
+
+Calabar Build Hackathon 2026. Official sprint start: Monday 14 December 2026, 16:00 WAT (15:00 UTC).
+
+Times below are West Africa Time. Commit times come from `git log` and can be checked there. Nothing is backdated.
+
+## Before the sprint
+
+| When               | Evidence                                       | What                                                |
+| ------------------ | ---------------------------------------------- | --------------------------------------------------- |
+| 10 Dec 2026, 17:51 | Commit `a85b86a`                               | Empty starter template. No product code.            |
+| 10–14 Dec 2026     | Planning documents kept outside the repository | Architecture, roadmap and readiness notes. No code. |
+
+**Pre-existing Rentwell concepts (ideas only, no code reused):** digital property discovery, verified listings, landlord and tenant connections, AI-powered matching, neighbourhood insights, inspection coordination, rental payment and verification, administration and field-officer management, search and filtering. These are the owner's statement about the original Rentwell product. They cannot be verified from this repository, which has never been connected to it.
+
+## During the sprint
+
+| When                | Evidence                             | Contribution                                                                                                                                                                                                                                                          |
+| ------------------- | ------------------------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 14 Dec, 16:24       | Owner's written authorization        | Build approved.                                                                                                                                                                                                                                                       |
+| 14 Dec, 16:40       | Commit `32a52c8`                     | Conversational search in English and Pidgin; rule-based matching with explanations; grounded AI explanation; move-in cost breakdown and calculator; Fraud Shield warnings and risk check; neighbourhoods; compare; saved homes; basic search fallback; 14 rule tests. |
+| 14 Dec, 16:45       | Commit `b9bffb4`                     | Dedicated backend with 26 fictional listings and 6 area profiles; README; fixes found in testing.                                                                                                                                                                     |
+| 14 Dec, 17:32       | Audit report                         | Read-only technical audit against the official criteria (54 of 85 estimated).                                                                                                                                                                                         |
+| 14 Dec, 17:39–17:42 | Owner's written approvals            | Remediation plan approved; AI allowance decision; event name confirmed.                                                                                                                                                                                               |
+| 14 Dec, 17:42       | `app_settings` value in the database | Per-network AI allowance raised from 20 to 100 a day. Global limit kept at 500.                                                                                                                                                                                       |
+| 14 Dec, 17:44       | Commit `41b1461`                     | Explanation check extended to amenities and areas; results-page reloads reuse the earlier answer; 17 new automated tests including a simulated AI outage; 42 unused template files and 34 unused packages removed; flagged package updated; formatting check passes.  |
+| 14 Dec, 17:48 | The commit that adds this file       | Repository documents: ARCHITECTURE, SPRINT_CONTRIBUTIONS, AI_DISCLOSURE, SECURITY, TEST_REPORT, CHANGELOG, DEMO_GUIDE, `.env.example`; README update.                                                                                                                 |
+
+## Strongest sprint contributions
+
+1. Conversational housing search in English and Nigerian Pidgin, with a working non-AI fallback.
+2. Explanations grounded in database records: invented listings, amounts, amenities or areas are discarded.
+3. Rentwell Fraud Shield: risky listings are never recommended, and any offer can be checked.
+4. Full move-in cost: fees and deposits added to rent and compared with the renter's budget.
+
+## In development
+
+None.
+
+## Proposed, not implemented
+
+Accounts for renters and landlords; AI landlord listing assistant; verified listings and inspection records; verified neighbourhood facts; voice input; Efik and Ibibio; personalization; administration.
+
+## Needs further testing
+
+The published site; Safari and Firefox; screen readers; a real AI service outage (only simulated in automated tests); more than 20 simultaneous users.
