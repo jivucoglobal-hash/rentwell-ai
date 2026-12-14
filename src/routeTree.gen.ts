@@ -10,33 +10,141 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AffordabilityRouteImport } from './routes/affordability'
+import { Route as CompareRouteImport } from './routes/compare'
+import { Route as NeighbourhoodsRouteImport } from './routes/neighbourhoods'
+import { Route as RiskCheckRouteImport } from './routes/risk-check'
+import { Route as SavedRouteImport } from './routes/saved'
+import { Route as SearchRouteImport } from './routes/search'
+import { Route as PropertiesIndexRouteImport } from './routes/properties.index'
+import { Route as PropertiesCodeRouteImport } from './routes/properties.$code'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AffordabilityRoute = AffordabilityRouteImport.update({
+  id: '/affordability',
+  path: '/affordability',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CompareRoute = CompareRouteImport.update({
+  id: '/compare',
+  path: '/compare',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const NeighbourhoodsRoute = NeighbourhoodsRouteImport.update({
+  id: '/neighbourhoods',
+  path: '/neighbourhoods',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const RiskCheckRoute = RiskCheckRouteImport.update({
+  id: '/risk-check',
+  path: '/risk-check',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SavedRoute = SavedRouteImport.update({
+  id: '/saved',
+  path: '/saved',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SearchRoute = SearchRouteImport.update({
+  id: '/search',
+  path: '/search',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PropertiesIndexRoute = PropertiesIndexRouteImport.update({
+  id: '/properties/',
+  path: '/properties/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PropertiesCodeRoute = PropertiesCodeRouteImport.update({
+  id: '/properties/$code',
+  path: '/properties/$code',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/affordability': typeof AffordabilityRoute
+  '/compare': typeof CompareRoute
+  '/neighbourhoods': typeof NeighbourhoodsRoute
+  '/risk-check': typeof RiskCheckRoute
+  '/saved': typeof SavedRoute
+  '/search': typeof SearchRoute
+  '/properties/$code': typeof PropertiesCodeRoute
+  '/properties/': typeof PropertiesIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/affordability': typeof AffordabilityRoute
+  '/compare': typeof CompareRoute
+  '/neighbourhoods': typeof NeighbourhoodsRoute
+  '/risk-check': typeof RiskCheckRoute
+  '/saved': typeof SavedRoute
+  '/search': typeof SearchRoute
+  '/properties/$code': typeof PropertiesCodeRoute
+  '/properties': typeof PropertiesIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/affordability': typeof AffordabilityRoute
+  '/compare': typeof CompareRoute
+  '/neighbourhoods': typeof NeighbourhoodsRoute
+  '/risk-check': typeof RiskCheckRoute
+  '/saved': typeof SavedRoute
+  '/search': typeof SearchRoute
+  '/properties/$code': typeof PropertiesCodeRoute
+  '/properties/': typeof PropertiesIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths:
+    | '/'
+    | '/affordability'
+    | '/compare'
+    | '/neighbourhoods'
+    | '/risk-check'
+    | '/saved'
+    | '/search'
+    | '/properties/$code'
+    | '/properties/'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to:
+    | '/'
+    | '/affordability'
+    | '/compare'
+    | '/neighbourhoods'
+    | '/risk-check'
+    | '/saved'
+    | '/search'
+    | '/properties/$code'
+    | '/properties'
+  id:
+    | '__root__'
+    | '/'
+    | '/affordability'
+    | '/compare'
+    | '/neighbourhoods'
+    | '/risk-check'
+    | '/saved'
+    | '/search'
+    | '/properties/$code'
+    | '/properties/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AffordabilityRoute: typeof AffordabilityRoute
+  CompareRoute: typeof CompareRoute
+  NeighbourhoodsRoute: typeof NeighbourhoodsRoute
+  RiskCheckRoute: typeof RiskCheckRoute
+  SavedRoute: typeof SavedRoute
+  SearchRoute: typeof SearchRoute
+  PropertiesCodeRoute: typeof PropertiesCodeRoute
+  PropertiesIndexRoute: typeof PropertiesIndexRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +156,75 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/affordability': {
+      id: '/affordability'
+      path: '/affordability'
+      fullPath: '/affordability'
+      preLoaderRoute: typeof AffordabilityRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/compare': {
+      id: '/compare'
+      path: '/compare'
+      fullPath: '/compare'
+      preLoaderRoute: typeof CompareRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/neighbourhoods': {
+      id: '/neighbourhoods'
+      path: '/neighbourhoods'
+      fullPath: '/neighbourhoods'
+      preLoaderRoute: typeof NeighbourhoodsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/risk-check': {
+      id: '/risk-check'
+      path: '/risk-check'
+      fullPath: '/risk-check'
+      preLoaderRoute: typeof RiskCheckRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/saved': {
+      id: '/saved'
+      path: '/saved'
+      fullPath: '/saved'
+      preLoaderRoute: typeof SavedRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/search': {
+      id: '/search'
+      path: '/search'
+      fullPath: '/search'
+      preLoaderRoute: typeof SearchRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/properties/': {
+      id: '/properties/'
+      path: '/properties'
+      fullPath: '/properties/'
+      preLoaderRoute: typeof PropertiesIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/properties/$code': {
+      id: '/properties/$code'
+      path: '/properties/$code'
+      fullPath: '/properties/$code'
+      preLoaderRoute: typeof PropertiesCodeRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AffordabilityRoute: AffordabilityRoute,
+  CompareRoute: CompareRoute,
+  NeighbourhoodsRoute: NeighbourhoodsRoute,
+  RiskCheckRoute: RiskCheckRoute,
+  SavedRoute: SavedRoute,
+  SearchRoute: SearchRoute,
+  PropertiesCodeRoute: PropertiesCodeRoute,
+  PropertiesIndexRoute: PropertiesIndexRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

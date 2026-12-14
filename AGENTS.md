@@ -28,3 +28,14 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Rentwell AI project rules
+
+- Isolation: this hackathon edition never connects to, imports from or copies the original Rentwell app. Why: owner's non-negotiable rule.
+- Money is computed only in `src/lib/costs.ts`; AI never produces or alters amounts. Why: totals must be exact and testable.
+- Ranking is the rule-based `src/lib/matching.ts`; AI only reads the request into a fixed form and writes a summary that must pass `isGrounded`. Why: AI must not invent listings, prices or amenities.
+- Every AI call lives in `src/lib/search.server.ts`, receives the renter's text only as delimited data, and has a rule-based fallback (`src/lib/parse-request.ts`). Why: prompt-injection safety and working search when AI is down.
+- AI requests are counted by the `consume_ai_request` database function; limits live in `app_settings`. Why: owner-adjustable limits enforced on the server.
+- `ai_usage`, `app_settings` and `saved_properties` have no public access; only server code with the admin client touches them, scoped to the caller's httpOnly visitor cookie. Why: no accounts in the demo.
+- All listings, images and neighbourhood profiles are fictional and labelled as demonstration content in the UI; unknown neighbourhood facts show "Information not yet verified". Why: owner's honesty rules.
+- Business rules are tested in `src/test/rentwell-rules.test.ts`.
