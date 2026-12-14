@@ -2,7 +2,7 @@ import { useQuery } from "@tanstack/react-query";
 import { Link, createFileRoute } from "@tanstack/react-router";
 import { useServerFn } from "@tanstack/react-start";
 import { AlertTriangle, Check, Info, Loader2, Sparkles, Wrench, X } from "lucide-react";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { z } from "zod";
 
 import { PropertyCard, RiskFlagList } from "@/components/property-bits";
@@ -41,6 +41,10 @@ export const Route = createFileRoute("/search")({
 const FALLBACK_TEXT = {
   ai_unavailable:
     "The AI assistant could not be used for this request, so your request was read with simple keyword rules instead.",
+  ai_timeout:
+    "The AI assistant took too long to answer, so your request was read with simple keyword rules instead. Search again in a moment to use the AI assistant.",
+  burst_limit:
+    "Many AI searches came from your network in the last minute, so this one was read with simple keyword rules instead. The AI assistant will be available again in about a minute.",
   visitor_limit:
     "You have reached today's limit for AI requests, so your request was read with simple keyword rules instead.",
   platform_limit:
@@ -59,7 +63,40 @@ function understood(req: Requirements): string[] {
   if (req.nearUniversity) chips.push("Near the University of Calabar");
   if (req.transportImportant) chips.push("Easy transport");
   for (const a of req.amenities) chips.push(AMENITY_LABELS[a]);
+  if (req.outsideKnownAreas) chips.push("A place outside the demonstration areas");
+  if (req.unrecordedFeature) chips.push("A feature not held in the listing records");
   return chips;
+}
+
+/** The server stops waiting for the AI well before this; it only guards against a lost connection. */
+const SEARCH_GIVE_UP_MS = 30_000;
+const SLOW_NOTICE_MS = 6_000;
+
+function Searching() {
+  const [slow, setSlow] = useState(false);
+  useEffect(() => {
+    const timer = window.setTimeout(() => setSlow(true), SLOW_NOTICE_MS);
+    return () => window.clearTimeout(timer);
+  }, []);
+  return (
+    <div
+      role="status"
+      className="flex items-center gap-3 rounded-2xl bg-background p-6 shadow-card ring-1 ring-border"
+    >
+      <Loader2 className="size-5 shrink-0 animate-spin text-primary" aria-hidden="true" />
+      <div>
+        <p className="text-foreground">
+          Reading your request and checking the demonstration listings…
+        </p>
+        {slow ? (
+          <p className="mt-1 text-sm text-muted-foreground">
+            The AI assistant is slower than usual. If it does not answer shortly, basic search will
+            take over automatically.
+          </p>
+        ) : null}
+      </div>
+    </div>
+  );
 }
 
 function MatchCard({
@@ -177,7 +214,16 @@ function Results({ query }: { query: string }) {
       // A reload or back-navigation reuses the earlier answer instead of spending another AI request.
       const cached = readCachedSearch(query);
       if (cached) return cached;
-      const result = await search({ data: { query } });
+      let timer: number | undefined;
+      const giveUp = new Promise<never>((_, reject) => {
+        timer = window.setTimeout(
+          () => reject(new Error("The search did not finish in time")),
+          SEARCH_GIVE_UP_MS,
+        );
+      });
+      const result = await Promise.race([search({ data: { query } }), giveUp]).finally(() =>
+        window.clearTimeout(timer),
+      );
       cacheSearch(query, result);
       return result;
     },
@@ -188,25 +234,13 @@ function Results({ query }: { query: string }) {
   });
   const [compare, setCompare] = useState<string[]>([]);
 
-  if (isPending) {
-    return (
-      <div
-        role="status"
-        className="flex items-center gap-3 rounded-2xl bg-background p-6 shadow-card ring-1 ring-border"
-      >
-        <Loader2 className="size-5 animate-spin text-primary" aria-hidden="true" />
-        <p className="text-foreground">
-          Reading your request and checking the demonstration listings…
-        </p>
-      </div>
-    );
-  }
+  if (isPending) return <Searching />;
   if (isError) {
     return (
       <div role="alert" className="rounded-2xl bg-danger-soft p-6">
         <p className="font-semibold text-foreground">The search could not be completed.</p>
         <p className="mt-1 text-sm text-muted-foreground">
-          Please try again, or browse all listings instead.
+          Your request is still in the box above. Please try again, or browse all listings instead.
         </p>
         <div className="mt-4 flex gap-2">
           <Button onClick={() => void refetch()}>Try again</Button>

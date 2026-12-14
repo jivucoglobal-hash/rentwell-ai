@@ -4,7 +4,7 @@ import type { SearchResult } from "./search.server";
 // does not spend another AI request. Only AI-mode answers are kept; basic-mode answers are
 // retried so the AI is used again as soon as it is available.
 
-const PREFIX = "rw-search:v1:";
+const PREFIX = "rw-search:v2:";
 const MAX_AGE_MS = 30 * 60 * 1000;
 
 type Entry = { savedAt: number; result: SearchResult };

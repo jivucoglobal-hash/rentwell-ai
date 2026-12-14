@@ -14,6 +14,53 @@ export type Database = {
   }
   public: {
     Tables: {
+      ai_burst: {
+        Row: {
+          minute: string
+          request_count: number
+          visitor_key: string
+        }
+        ComputedFields: never
+        Insert: {
+          minute: string
+          request_count?: number
+          visitor_key: string
+        }
+        Update: {
+          minute?: string
+          request_count?: number
+          visitor_key?: string
+        }
+        Relationships: []
+      }
+      ai_search_cache: {
+        Row: {
+          created_at: string
+          facts: string | null
+          is_housing_request: boolean
+          query_hash: string
+          requirements: NonNullable<Json>
+          summary: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          facts?: string | null
+          is_housing_request: boolean
+          query_hash: string
+          requirements: NonNullable<Json>
+          summary?: string | null
+        }
+        Update: {
+          created_at?: string
+          facts?: string | null
+          is_housing_request?: boolean
+          query_hash?: string
+          requirements?: NonNullable<Json>
+          summary?: string | null
+        }
+        Relationships: []
+      }
       ai_usage: {
         Row: {
           day: string

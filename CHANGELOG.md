@@ -2,6 +2,24 @@
 
 Times are West Africa Time.
 
+## 14 December 2026, 18:31–18:45 — final optimization round
+
+### Added
+
+- Time limits on AI calls (10 seconds to read a request, 8 seconds to explain), adjustable in `app_settings`. On a timeout the call is cancelled and basic search takes over with a clear notice.
+- Burst protection: 30 AI requests per network per minute, adjustable.
+- Shared store of AI answers: an identical request within 30 minutes is answered without a new AI call.
+- A place outside the demonstration areas or a feature the records do not hold now counts as an unmet requirement instead of being ignored.
+- "Slower than usual" note after 6 seconds of waiting; the results page gives up after 30 seconds and offers "Try again".
+- 10 automated tests: slow answer, read timeout, explanation timeout, burst limit, answer reuse (3), unknown place, unknown feature, basic-mode place check.
+
+### Changed
+
+- AI limits are keyed by network address only. Previously an unknown address fell back to a cookie, which simultaneous first visits could bypass (found in testing).
+- Search reads only available listings from the database.
+- The AI is told how everyday words map to amenities ("water for the compound" is borehole water).
+- Warning and danger text colours darkened to meet contrast rules; the demonstration banner and the browse page count are now proper page landmarks and headings.
+
 ## 14 December 2026, evening — hardening and documentation
 
 ### Added

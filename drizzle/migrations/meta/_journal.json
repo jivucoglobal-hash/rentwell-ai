@@ -8,6 +8,13 @@
       "when": 1797262281272,
       "tag": "0000_create_rentwell_ai_demo_schema",
       "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1797269493390,
+      "tag": "0001_ai_burst_protection_cache_timeouts",
+      "breakpoints": true
     }
   ]
 }

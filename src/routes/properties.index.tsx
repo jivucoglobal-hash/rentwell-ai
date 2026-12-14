@@ -127,9 +127,12 @@ function BrowsePage() {
           </label>
         </div>
 
-        <p className="mt-6 text-sm text-muted-foreground" data-testid="result-count">
+        <h2
+          className="mt-6 font-sans text-sm font-normal text-muted-foreground"
+          data-testid="result-count"
+        >
           {visible.length} of {properties.length} demonstration listings
-        </p>
+        </h2>
         {visible.length === 0 ? (
           <p className="mt-6 rounded-2xl bg-background p-6 text-foreground shadow-card ring-1 ring-border">
             No demonstration listing fits these filters. Try a higher rent or another area.

@@ -1,38 +1,43 @@
 # Security
 
-Review date: 14 December 2026. Scope: this hackathon edition only. All tests were non-destructive and used demonstration data.
+Review date: 14 December 2026, repeated at 18:43 WAT after the final optimization round. Scope: this hackathon edition only. All tests were non-destructive and used demonstration data.
 
 ## Results
 
-| Check                                       | Result                                             |
-| ------------------------------------------- | -------------------------------------------------- |
-| Automated security scan, basic              | No issues found                                    |
-| Automated security scan, deep code analysis | No findings                                        |
-| Database linter                             | 3 informational notes, all intentional (see below) |
-| Secrets in code and full git history        | None found                                         |
-| Production package advisories               | None after updating `ws` to 8.23.2                 |
-| Developer-only package advisories           | 2 open (see below)                                 |
+| Check                                       | Result                                                               |
+| ------------------------------------------- | -------------------------------------------------------------------- |
+| Automated security scan, basic              | No issues found                                                      |
+| Automated security scan, deep code analysis | No findings (run at 17:40 WAT, before the final round; not repeated) |
+| Database linter                             | 3 informational notes, all intentional (see below)                   |
+| Secrets in code and full git history        | None found                                                           |
+| Production package advisories               | None after updating `ws` to 8.23.2                                   |
+| Developer-only package advisories           | 2 open (see below)                                                   |
 
 ## Protections in place
 
 - **Secrets** stay on the server. The repository holds only public identifiers in `.env`.
-- **Database access:** row-level security on all five tables. The public can read `properties` and `neighbourhoods` and write nothing. `ai_usage`, `app_settings` and `saved_properties` have no public rule and no public grant; only server code reaches them. Writes from an outside caller were tested and rejected.
+- **Database access:** row-level security on all seven tables. The public can read `properties` and `neighbourhoods` and write nothing. `ai_usage`, `ai_burst`, `ai_search_cache`, `app_settings` and `saved_properties` have no public rule and no public grant; only server code reaches them. Writes from an outside caller were tested and rejected.
 - **Input validation** on the server for every server function (length limits, listing code pattern).
 - **Cross-site request protection** on server functions.
 - **Prompt manipulation:** renter text is passed to the AI as marked data, the AI may only fill in a fixed form, and the explaining step never sees renter text. Tested by an automated test and a manual attempt.
 - **AI output:** explanations are rendered as plain text and discarded if they mention a listing code, amount, amenity or area that is not in the records.
 - **Usage limits:** 100 AI requests per network per day and 500 per day overall, enforced in one locked database transaction. Tested with 20 simultaneous requests: exactly the allowed number used AI.
+- **Burst protection:** at most 30 AI requests per network per minute (adjustable), checked in the same locked transaction. Tested with the limit lowered to 3 and 10 simultaneous requests: 3 reached the AI, 7 were answered by basic search with a clear notice.
+- **Limit key:** the caller's network address, one-way scrambled. A cookie is never used for limits, because a caller can discard it. A test found that simultaneous first visits could each receive a fresh allowance when the address was unknown; such callers now share one allowance.
+- **Duplicate requests:** an identical request within 30 minutes is served from a stored answer, with no AI call. Stored under a fingerprint; the renter's text is not kept.
+- **AI time limit:** AI calls are cancelled after 10 seconds (reading) and 8 seconds (explanation), then basic search or rule-based explanations take over.
 - **Personal data:** none collected. There are no accounts and no uploads. The app stores an anonymous cookie for saved homes and a one-way scrambled network address for the daily limit.
 
 ## Open items
 
-| Level         | Item                                                                                                                                                        |
-| ------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Low           | The per-network allowance can be shared by many people on one network, and reset by changing network. It is a demonstration control, not abuse-proof.       |
-| Low           | AI calls have no time limit, so a slow AI service means a long wait before fallback.                                                                        |
-| Low           | `esbuild` (moderate) and `minimatch` (low) advisories in developer tools only. They are not part of the running app.                                        |
-| Informational | The database linter notes that three tables have row-level security on with no rule. This is the intended lock: no public access at all.                    |
-| Informational | The visitor cookie uses `SameSite=None; Secure; HttpOnly` so it works inside the preview frame. Server functions are protected against cross-site requests. |
+| Level         | Item                                                                                                                                                                                                             |
+| ------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Low           | The per-network allowance can be shared by many people on one network, and reset by changing network. It is a demonstration control, not abuse-proof.                                                            |
+| Low           | These are simple database-backed limits for a demonstration. There is no bot detection or challenge, and a caller using many networks is held only by the 500 global limit, which they could use up for the day. |
+| Low           | Judges on one network share the per-network limits. 30 a minute and 100 a day were chosen to leave room for a panel; both can be raised in `app_settings`.                                                       |
+| Low           | `esbuild` (moderate) and `minimatch` (low) advisories in developer tools only. They are not part of the running app.                                                                                             |
+| Informational | The database linter notes that private tables have row-level security on with no rule. This is the intended lock: no public access at all.                                                                       |
+| Informational | The visitor cookie uses `SameSite=None; Secure; HttpOnly` so it works inside the preview frame. Server functions are protected against cross-site requests.                                                      |
 
 ## Not tested
 

@@ -115,6 +115,10 @@ export type Requirements = {
   nearUniversity: boolean;
   transportImportant: boolean;
   language: "english" | "pidgin";
+  /** The renter named a place that is not one of the demonstration areas. */
+  outsideKnownAreas: boolean;
+  /** The renter asked for a feature the listing records do not hold. */
+  unrecordedFeature: boolean;
 };
 
 export function formatNaira(amount: number): string {

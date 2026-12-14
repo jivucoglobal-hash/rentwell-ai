@@ -34,6 +34,10 @@ const AMENITY_PATTERNS: [RegExp, AmenityKey][] = [
   [/\bpop\b/i, "pop_ceiling"],
 ];
 
+/** Well-known places outside Calabar. The rule-based reader only recognises this short list. */
+const OUTSIDE_CALABAR =
+  /\b(lagos|lekki|ikeja|abuja|uyo|port\s*harcourt|enugu|ibadan|kano|benin city|owerri|ikom|ogoja)\b/i;
+
 export function parseBudget(text: string): number | null {
   const re = /(\d{1,3}(?:,\d{3})+|\d+(?:\.\d+)?)\s*(million|thousand|m|k)?\b/gi;
   for (const match of text.matchAll(re)) {
@@ -64,5 +68,8 @@ export function parseRequest(text: string): Requirements {
     nearUniversity,
     transportImportant: /\b(transport\w*|keke|taxi|bus(es)?|commut\w*|motorable)\b/i.test(text),
     language: /\b(dey|abeg|wey|una|sef|wetin|fit)\b/i.test(text) ? "pidgin" : "english",
+    outsideKnownAreas: OUTSIDE_CALABAR.test(text),
+    // Simple keyword rules cannot tell which unknown words are features, so this stays false.
+    unrecordedFeature: false,
   };
 }

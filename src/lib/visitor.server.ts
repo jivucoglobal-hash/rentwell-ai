@@ -23,10 +23,14 @@ export function ensureVisitorId(): string {
   return id;
 }
 
-/** Key for the daily AI limit: the network address when known (harder to reset), else the cookie. */
+/**
+ * Key for the AI limits: the caller's network address, hashed. A cookie is never used here,
+ * because a caller can drop it (or race it with simultaneous first requests) to get a fresh
+ * allowance. If the address is unknown, all such callers share one allowance.
+ */
 export async function usageKey(): Promise<string> {
   const ip = getRequestHeader("cf-connecting-ip") ?? getRequestIP({ xForwardedFor: true });
-  if (!ip) return `visitor:${ensureVisitorId()}`;
+  if (!ip) return "network:unknown";
   const digest = await crypto.subtle.digest(
     "SHA-256",
     new TextEncoder().encode(`rentwell-ai:${ip}`),

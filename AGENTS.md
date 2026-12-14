@@ -1,4 +1,5 @@
 <!-- LOVABLE:BEGIN -->
+
 > [!IMPORTANT]
 > This project is connected to [Lovable](https://lovable.dev). Avoid rewriting
 > published git history — force pushing, or rebasing/amending/squashing commits
@@ -27,6 +28,7 @@ use the editor.
   `LOVABLE_API_KEY`. When Lovable does not provide one, users can bring their
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
+
 <!-- LOVABLE:END -->
 
 ## Rentwell AI project rules
@@ -35,8 +37,12 @@ use the editor.
 - Money is computed only in `src/lib/costs.ts`; AI never produces or alters amounts. Why: totals must be exact and testable.
 - Ranking is the rule-based `src/lib/matching.ts`; AI only reads the request into a fixed form and writes a summary that must pass `isGrounded`. Why: AI must not invent listings, prices or amenities.
 - Every AI call lives in `src/lib/search.server.ts`, receives the renter's text only as delimited data, and has a rule-based fallback (`src/lib/parse-request.ts`). Why: prompt-injection safety and working search when AI is down.
-- AI requests are counted by the `consume_ai_request` database function; limits live in `app_settings`. Why: owner-adjustable limits enforced on the server.
-- `ai_usage`, `app_settings` and `saved_properties` have no public access; only server code with the admin client touches them, scoped to the caller's httpOnly visitor cookie. Why: no accounts in the demo.
+- AI requests are counted by the `consume_ai_request` database function (daily, global and per-minute burst); limits, AI time limits and the reuse period live in `app_settings` and are read through `src/lib/ai-guard.server.ts`. Why: owner-adjustable limits enforced on the server.
+- The AI limit key is the hashed network address, never a cookie. Why: a cookie can be dropped or raced to get a fresh allowance.
+- Every AI call goes through `collectText` with a time limit and is cancelled on timeout. Why: a slow AI service must never keep a renter waiting.
+- AI answers are shared in `ai_search_cache` under a fingerprint; bump `ANSWER_VERSION` in `ai-guard.server.ts` whenever the AI instructions change. Why: answers read under old instructions must not be reused.
+- A request for a place or feature the records cannot hold is flagged (`outsideKnownAreas`, `unrecordedFeature`) and scored as unmet; never map it to something similar. Why: no listing may appear to meet a requirement it does not.
+- `ai_usage`, `ai_burst`, `ai_search_cache`, `app_settings` and `saved_properties` have no public access; only server code with the admin client touches them, scoped to the caller's httpOnly visitor cookie. Why: no accounts in the demo.
 - All listings, images and neighbourhood profiles are fictional and labelled as demonstration content in the UI; unknown neighbourhood facts show "Information not yet verified". Why: owner's honesty rules.
 - Business rules are tested in `src/test/rentwell-rules.test.ts`; the server search path (limits, fallback, grounding) in `src/test/search-server.test.ts` with the AI gateway mocked. Why: no test may spend real AI requests.
 - `isGrounded` rejects listing codes, naira amounts, amenity labels and area names absent from the facts given to the AI; new fact types shown to renters must be added to it. Why: explanations must never state what the records do not.

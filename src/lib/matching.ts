@@ -84,6 +84,18 @@ function evaluate(property: Property, req: Requirements): Match {
     }
   }
 
+  // A place or feature the records cannot hold counts as unmet, so no listing is shown as a full match.
+  if (req.outsideKnownAreas) {
+    possible += 15;
+    unmet.push(
+      `Not in the place you named; the demonstration listings cover six Calabar areas (this one is in ${property.area})`,
+    );
+  }
+  if (req.unrecordedFeature) {
+    possible += 5;
+    unmet.push("A feature you asked for is not recorded for any demonstration listing");
+  }
+
   if (req.nearUniversity) {
     possible += 15;
     if (property.nearUniversity) {

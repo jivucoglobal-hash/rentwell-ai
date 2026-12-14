@@ -23,13 +23,13 @@ The application code in this repository was written by an AI tool under that dir
 
 ## AI inside the product
 
-| Use                                          | Model                                               | Safeguards                                                                                                                                     |
-| -------------------------------------------- | --------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------- |
-| Reading a renter's request into a fixed form | `openai/gpt-6.1-sol` through the Lovable AI Gateway | Renter text is passed as marked data; answers are limited to fixed choices; a keyword reader takes over if the AI fails or a limit is reached. |
-| Writing a short explanation of the ranking   | Same                                                | Sees only calculated results, never the renter's text; dropped if it mentions a listing code, amount, amenity or area not in those results.    |
+| Use                                          | Model                                               | Safeguards                                                                                                                                                                   |
+| -------------------------------------------- | --------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Reading a renter's request into a fixed form | `openai/gpt-6.1-sol` through the Lovable AI Gateway | Renter text is passed as marked data; answers are limited to fixed choices; a keyword reader takes over if the AI fails, takes longer than 10 seconds or a limit is reached. |
+| Writing a short explanation of the ranking   | Same                                                | Sees only calculated results, never the renter's text; dropped if it mentions a listing code, amount, amenity or area not in those results.                                  |
 
 AI does not rank listings, calculate costs, assess risk or add listings. Those are fixed rules in `src/lib`.
 
-Limits: 100 AI requests per network per day and 500 across the app per day, enforced in the database and adjustable in `app_settings`.
+Limits: 100 AI requests per network per day, 30 per network per minute and 500 across the app per day, enforced in the database and adjustable in `app_settings`. An identical request within 30 minutes reuses the stored AI answer.
 
 All property photos are AI-generated and do not show real properties.

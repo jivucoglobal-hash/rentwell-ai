@@ -54,6 +54,17 @@ export async function fetchProperties(): Promise<Property[]> {
   return data.map(toProperty);
 }
 
+/** Search only ever recommends available records, so the filter runs in the database. */
+export async function fetchAvailableProperties(): Promise<Property[]> {
+  const { data, error } = await publicClient()
+    .from("properties")
+    .select("*")
+    .eq("is_available", true)
+    .order("code");
+  if (error) throw new Error(`Could not load demonstration listings: ${error.message}`);
+  return data.map(toProperty);
+}
+
 export async function fetchProperty(code: string): Promise<Property | null> {
   const { data, error } = await publicClient()
     .from("properties")

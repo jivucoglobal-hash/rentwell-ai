@@ -30,10 +30,13 @@ export function LogoMark({ className = "size-8" }: { className?: string }) {
 export function SiteChrome({ children }: { children: ReactNode }) {
   return (
     <div className="flex min-h-screen flex-col">
-      <div className="bg-primary-deep px-4 py-1.5 text-center text-xs font-medium text-primary-foreground">
+      <aside
+        aria-label="Demonstration notice"
+        className="bg-primary-deep px-4 py-1.5 text-center text-xs font-medium text-primary-foreground"
+      >
         Hackathon demonstration · Every listing, price and photo here is fictional demonstration
         data
-      </div>
+      </aside>
       <header className="sticky top-0 z-40 border-b border-border bg-background/95 backdrop-blur">
         <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-3">
           <Link to="/" className="flex shrink-0 items-center gap-2">
