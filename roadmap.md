@@ -26,6 +26,7 @@
 - [x] Event name: Calabar Build Hackathon 2026
 - [ ] Connect GitHub (private repository) — Project settings → Git, needs explicit approval
 - [ ] Publish the app — needs separate authorization
+- [ ] Sitemap (list of pages for search engines) — add once the app is published and has a public address
 - [ ] Make the repository public — needs approval
 - [ ] Verified neighbourhood facts — needs sources
 - [ ] Tests on Safari, Firefox, a real phone and a screen reader — need the owner's devices
