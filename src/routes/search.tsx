@@ -31,8 +31,8 @@ export const Route = createFileRoute("/search")({
 });
 
 const FALLBACK_TEXT = {
-  ai_unavailable: "The AI assistant could not be reached, so your request was read with simple keyword rules instead.",
-  visitor_limit: "You have used today's AI requests (20 per visitor), so your request was read with simple keyword rules instead.",
+  ai_unavailable: "The AI assistant could not be used for this request, so your request was read with simple keyword rules instead.",
+  visitor_limit: "You have reached today's limit for AI requests, so your request was read with simple keyword rules instead.",
   platform_limit: "Today's AI requests for this demonstration are used up, so your request was read with simple keyword rules instead.",
 } as const;
 
@@ -187,7 +187,7 @@ function Results({ query }: { query: string }) {
                 ))}
               </ul>
             ) : (
-              <p className="mt-2 text-sm text-muted-foreground">No specific budget, area or home type was found in your request, so all available demonstration listings are shown. Add more detail for better matches.</p>
+              <p className="mt-2 text-sm text-muted-foreground">No budget, area or home type was found in your request. Add a little more detail, for example “self-contained in Marian under ₦400,000”.</p>
             )}
           </section>
 
@@ -209,7 +209,9 @@ function Results({ query }: { query: string }) {
             </div>
           ) : null}
 
-          {data.recommended.length === 0 ? (
+          {!data.hasCriteria ? (
+            <Button asChild variant="outline"><Link to="/properties">Browse all demonstration listings</Link></Button>
+          ) : data.recommended.length === 0 ? (
             <div className="rounded-2xl bg-background p-6 shadow-card ring-1 ring-border">
               <p className="font-semibold text-foreground">No suitable demonstration listing was found.</p>
               <p className="mt-1 text-sm text-muted-foreground">Try a higher budget, a different area or fewer requirements.</p>

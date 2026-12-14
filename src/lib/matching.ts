@@ -26,6 +26,8 @@ export type MatchResult = {
   cautions: Match[];
   /** True when at least one recommendation satisfies every stated requirement. */
   hasFullMatch: boolean;
+  /** False when the request contained no budget, area, home type or other requirement to match on. */
+  hasCriteria: boolean;
 };
 
 function evaluate(property: Property, req: Requirements): Match {
@@ -141,9 +143,12 @@ export function matchProperties(
     .map((p) => evaluate(p, req))
     .sort((a, b) => b.score - a.score || a.costs.total - b.costs.total);
 
-  const safe = ranked.filter((m) => m.property.riskFlags.length === 0);
-  const hasCriteria = safe.some((m) => m.met.length + m.unmet.length > 0);
-  const recommended = (hasCriteria ? safe.filter((m) => m.score > 0) : safe).slice(0, limit);
+  const hasCriteria = ranked.some((m) => m.met.length + m.unmet.length > 0);
+  if (!hasCriteria) return { recommended: [], cautions: [], hasFullMatch: false, hasCriteria };
+
+  const recommended = ranked
+    .filter((m) => m.property.riskFlags.length === 0 && m.score > 0)
+    .slice(0, limit);
   const cautions = ranked
     .filter((m) => m.property.riskFlags.length > 0 && m.score >= 60)
     .slice(0, 2);
@@ -152,5 +157,6 @@ export function matchProperties(
     recommended,
     cautions,
     hasFullMatch: recommended.some((m) => m.unmet.length === 0 && m.met.length > 0),
+    hasCriteria,
   };
 }

@@ -116,6 +116,12 @@ describe("property matching", () => {
     expect(result.recommended[0]?.limitations.join(" ")).toContain("₦440,000");
   });
 
+  it("recommends nothing when the request states no requirement", () => {
+    const result = matchProperties([property({})], parseRequest("hello there"));
+    expect(result.hasCriteria).toBe(false);
+    expect(result.recommended).toEqual([]);
+  });
+
   it("says so when nothing is within budget", () => {
     const result = matchProperties([property({ annualRent: 900_000 })], req);
     expect(result.hasFullMatch).toBe(false);

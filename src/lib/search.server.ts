@@ -228,6 +228,7 @@ export async function runSearch(query: string): Promise<SearchResult> {
       recommended: [],
       cautions: [],
       hasFullMatch: false,
+      hasCriteria: false,
       mode: "ai",
       fallbackReason: null,
       requirements,

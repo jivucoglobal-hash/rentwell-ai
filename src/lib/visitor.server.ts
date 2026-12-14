@@ -1,4 +1,4 @@
-import { getCookie, getRequestIP, setCookie } from "@tanstack/react-start/server";
+import { getCookie, getRequestHeader, getRequestIP, setCookie } from "@tanstack/react-start/server";
 
 const COOKIE = "rw_visitor";
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
@@ -25,7 +25,7 @@ export function ensureVisitorId(): string {
 
 /** Key for the daily AI limit: the network address when known (harder to reset), else the cookie. */
 export async function usageKey(): Promise<string> {
-  const ip = getRequestIP({ xForwardedFor: true });
+  const ip = getRequestHeader("cf-connecting-ip") ?? getRequestIP({ xForwardedFor: true });
   if (!ip) return `visitor:${ensureVisitorId()}`;
   const digest = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(`rentwell-ai:${ip}`));
   const hex = [...new Uint8Array(digest)].map((b) => b.toString(16).padStart(2, "0")).join("");
