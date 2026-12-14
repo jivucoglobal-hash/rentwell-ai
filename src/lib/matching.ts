@@ -133,11 +133,7 @@ function evaluate(property: Property, req: Requirements): Match {
 }
 
 /** Transparent, rule-based ranking. Only records passed in can ever be returned. */
-export function matchProperties(
-  properties: Property[],
-  req: Requirements,
-  limit = 5,
-): MatchResult {
+export function matchProperties(properties: Property[], req: Requirements, limit = 5): MatchResult {
   const ranked = properties
     .filter((p) => p.isAvailable)
     .map((p) => evaluate(p, req))

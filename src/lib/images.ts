@@ -14,8 +14,14 @@ const IMAGES: Record<string, { url: string; alt: string }> = {
   flats_exterior: { url: flatsExterior.url, alt: "Demonstration image of a block of flats" },
   kitchen: { url: kitchen.url, alt: "Demonstration image of a kitchen" },
   onebed_living: { url: onebedLiving.url, alt: "Demonstration image of a living room" },
-  selfcon_exterior: { url: selfconExterior.url, alt: "Demonstration image of a self-contained block" },
-  selfcon_interior: { url: selfconInterior.url, alt: "Demonstration image of a self-contained room" },
+  selfcon_exterior: {
+    url: selfconExterior.url,
+    alt: "Demonstration image of a self-contained block",
+  },
+  selfcon_interior: {
+    url: selfconInterior.url,
+    alt: "Demonstration image of a self-contained room",
+  },
   single_room: { url: singleRoom.url, alt: "Demonstration image of a single room" },
 };
 

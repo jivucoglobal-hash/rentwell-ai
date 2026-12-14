@@ -31,7 +31,8 @@ export function SiteChrome({ children }: { children: ReactNode }) {
   return (
     <div className="flex min-h-screen flex-col">
       <div className="bg-primary-deep px-4 py-1.5 text-center text-xs font-medium text-primary-foreground">
-        Hackathon demonstration · Every listing, price and photo here is fictional demonstration data
+        Hackathon demonstration · Every listing, price and photo here is fictional demonstration
+        data
       </div>
       <header className="sticky top-0 z-40 border-b border-border bg-background/95 backdrop-blur">
         <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-3">
@@ -78,7 +79,9 @@ export function SiteChrome({ children }: { children: ReactNode }) {
           <div>
             <div className="flex items-center gap-2">
               <LogoMark className="size-7" />
-              <span className="font-display text-lg font-semibold text-foreground">Rentwell AI</span>
+              <span className="font-display text-lg font-semibold text-foreground">
+                Rentwell AI
+              </span>
             </div>
             <p className="mt-3 max-w-md">
               Find the right home, intelligently. A hackathon edition by JIVU &amp; CO, focused on
@@ -94,8 +97,8 @@ export function SiteChrome({ children }: { children: ReactNode }) {
             </p>
           </div>
           <p className="text-xs md:col-span-2">
-            Copyright © 2026 JIVU &amp; CO. All rights reserved. This dedicated hackathon edition
-            is publicly accessible for competition evaluation. No commercial use, redistribution or
+            Copyright © 2026 JIVU &amp; CO. All rights reserved. This dedicated hackathon edition is
+            publicly accessible for competition evaluation. No commercial use, redistribution or
             modification rights are granted except through express written permission or applicable
             law.
           </p>

@@ -6,7 +6,18 @@ import reactRefresh from "eslint-plugin-react-refresh";
 import tseslint from "typescript-eslint";
 
 export default tseslint.config(
-  { ignores: ["dist", ".output", ".vinxi", ".oj-cache"] },
+  // Generated files are owned by their generators and are not hand-formatted.
+  {
+    ignores: [
+      "dist",
+      ".output",
+      ".vinxi",
+      ".oj-cache",
+      "src/generated",
+      "src/integrations/supabase",
+      "src/routeTree.gen.ts",
+    ],
+  },
   {
     extends: [js.configs.recommended, ...tseslint.configs.recommended],
     files: ["**/*.{ts,tsx}"],

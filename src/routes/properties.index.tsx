@@ -19,20 +19,32 @@ export const Route = createFileRoute("/properties/")({
   head: () => ({
     meta: [
       { title: "Browse demonstration listings in Calabar — Rentwell AI" },
-      { name: "description", content: "Filter fictional demonstration listings across Calabar by area, home type and annual rent." },
+      {
+        name: "description",
+        content:
+          "Filter fictional demonstration listings across Calabar by area, home type and annual rent.",
+      },
       { property: "og:title", content: "Browse demonstration listings in Calabar — Rentwell AI" },
-      { property: "og:description", content: "Filter demonstration listings across Calabar by area, home type and annual rent." },
+      {
+        property: "og:description",
+        content: "Filter demonstration listings across Calabar by area, home type and annual rent.",
+      },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
     ],
   }),
   loader: ({ context }) => context.queryClient.ensureQueryData(propertiesQuery),
   component: BrowsePage,
-  errorComponent: () => <p className="mx-auto max-w-6xl px-4 py-16 text-muted-foreground">The listings could not be loaded. Please refresh the page.</p>,
+  errorComponent: () => (
+    <p className="mx-auto max-w-6xl px-4 py-16 text-muted-foreground">
+      The listings could not be loaded. Please refresh the page.
+    </p>
+  ),
   notFoundComponent: () => <p className="mx-auto max-w-6xl px-4 py-16">Page not found.</p>,
 });
 
-const selectClass = "mt-1.5 h-11 w-full rounded-md border border-input bg-background px-3 text-base text-foreground focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring";
+const selectClass =
+  "mt-1.5 h-11 w-full rounded-md border border-input bg-background px-3 text-base text-foreground focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring";
 
 function BrowsePage() {
   const { data: properties } = useSuspenseQuery(propertiesQuery);
@@ -62,28 +74,55 @@ function BrowsePage() {
 
   return (
     <>
-      <PageHeader title="Browse listings" intro="All fictional demonstration listings. Filter by area, home type and annual rent." />
+      <PageHeader
+        title="Browse listings"
+        intro="All fictional demonstration listings. Filter by area, home type and annual rent."
+      />
       <div className="mx-auto max-w-6xl px-4 py-8">
         <div className="grid grid-cols-1 gap-4 rounded-2xl bg-background p-4 shadow-card ring-1 ring-border sm:grid-cols-3">
           <label className="text-sm font-medium text-foreground">
             Area
-            <select className={selectClass} value={search.area ?? ""} onChange={(e) => update("area", e.target.value)}>
+            <select
+              className={selectClass}
+              value={search.area ?? ""}
+              onChange={(e) => update("area", e.target.value)}
+            >
               <option value="">All areas</option>
-              {AREAS.map((a) => <option key={a} value={a}>{a}</option>)}
+              {AREAS.map((a) => (
+                <option key={a} value={a}>
+                  {a}
+                </option>
+              ))}
             </select>
           </label>
           <label className="text-sm font-medium text-foreground">
             Home type
-            <select className={selectClass} value={search.type ?? ""} onChange={(e) => update("type", e.target.value)}>
+            <select
+              className={selectClass}
+              value={search.type ?? ""}
+              onChange={(e) => update("type", e.target.value)}
+            >
               <option value="">All types</option>
-              {PROPERTY_TYPES.map((t) => <option key={t} value={t}>{PROPERTY_TYPE_LABELS[t]}</option>)}
+              {PROPERTY_TYPES.map((t) => (
+                <option key={t} value={t}>
+                  {PROPERTY_TYPE_LABELS[t]}
+                </option>
+              ))}
             </select>
           </label>
           <label className="text-sm font-medium text-foreground">
             Maximum annual rent
-            <select className={selectClass} value={max === null ? "" : String(max)} onChange={(e) => update("max", e.target.value)}>
+            <select
+              className={selectClass}
+              value={max === null ? "" : String(max)}
+              onChange={(e) => update("max", e.target.value)}
+            >
               <option value="">Any rent</option>
-              {RENT_STEPS.map((r) => <option key={r} value={r}>Up to {formatNaira(r)}</option>)}
+              {RENT_STEPS.map((r) => (
+                <option key={r} value={r}>
+                  Up to {formatNaira(r)}
+                </option>
+              ))}
             </select>
           </label>
         </div>
@@ -92,11 +131,18 @@ function BrowsePage() {
           {visible.length} of {properties.length} demonstration listings
         </p>
         {visible.length === 0 ? (
-          <p className="mt-6 rounded-2xl bg-background p-6 text-foreground shadow-card ring-1 ring-border">No demonstration listing fits these filters. Try a higher rent or another area.</p>
+          <p className="mt-6 rounded-2xl bg-background p-6 text-foreground shadow-card ring-1 ring-border">
+            No demonstration listing fits these filters. Try a higher rent or another area.
+          </p>
         ) : (
           <div className="mt-4 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
             {visible.map((p, i) => (
-              <PropertyCard key={p.code} property={p} priority={i === 0} footer={<SaveButton code={p.code} compact />} />
+              <PropertyCard
+                key={p.code}
+                property={p}
+                priority={i === 0}
+                footer={<SaveButton code={p.code} compact />}
+              />
             ))}
           </div>
         )}

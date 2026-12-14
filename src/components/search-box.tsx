@@ -10,7 +10,13 @@ export const EXAMPLE_REQUESTS = [
   "Two-bedroom flat in Marian or State Housing with parking, around ₦900,000 a year.",
 ];
 
-export function SearchBox({ initial = "", autoFocus = false }: { initial?: string; autoFocus?: boolean }) {
+export function SearchBox({
+  initial = "",
+  autoFocus = false,
+}: {
+  initial?: string;
+  autoFocus?: boolean;
+}) {
   const [value, setValue] = useState(initial);
   const navigate = useNavigate();
   const trimmed = value.trim();
@@ -23,7 +29,10 @@ export function SearchBox({ initial = "", autoFocus = false }: { initial?: strin
 
   return (
     <form onSubmit={submit} className="rounded-2xl bg-card p-3 shadow-card ring-1 ring-border">
-      <label htmlFor="housing-request" className="flex items-center gap-2 px-2 pt-1 text-sm font-semibold text-foreground">
+      <label
+        htmlFor="housing-request"
+        className="flex items-center gap-2 px-2 pt-1 text-sm font-semibold text-foreground"
+      >
         <Sparkles className="size-4 text-primary" aria-hidden="true" />
         Describe the home you need, in English or Pidgin
       </label>

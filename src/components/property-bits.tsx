@@ -29,7 +29,11 @@ export function DemoTag({ className }: { className?: string }) {
 
 export function StatusPill({ property }: { property: Property }) {
   if (!property.isAvailable) {
-    return <span className="rounded-full bg-muted px-2 py-0.5 text-xs font-medium text-muted-foreground">No longer available</span>;
+    return (
+      <span className="rounded-full bg-muted px-2 py-0.5 text-xs font-medium text-muted-foreground">
+        No longer available
+      </span>
+    );
   }
   if (property.riskFlags.length > 0) {
     return (
@@ -47,7 +51,11 @@ export function StatusPill({ property }: { property: Property }) {
         reviewed ? "bg-success-soft text-success" : "bg-warning-soft text-warning",
       )}
     >
-      {reviewed ? <CheckCircle2 className="size-3" aria-hidden="true" /> : <ShieldQuestion className="size-3" aria-hidden="true" />}
+      {reviewed ? (
+        <CheckCircle2 className="size-3" aria-hidden="true" />
+      ) : (
+        <ShieldQuestion className="size-3" aria-hidden="true" />
+      )}
       {DEMO_STATUS_LABELS[property.demoStatus]}
     </span>
   );
@@ -83,14 +91,27 @@ export function PropertyCard({
           <span className="text-xs text-muted-foreground">{property.code}</span>
         </div>
         <h3 className="text-lg font-semibold leading-snug text-foreground">
-          <Link to="/properties/$code" params={{ code: property.code }} className="hover:text-primary">
+          <Link
+            to="/properties/$code"
+            params={{ code: property.code }}
+            className="hover:text-primary"
+          >
             {property.title}
           </Link>
         </h3>
         <ul className="space-y-1 text-sm text-muted-foreground">
-          <li className="flex items-center gap-2"><MapPin className="size-4 shrink-0" aria-hidden="true" />{property.area}</li>
-          <li className="flex items-center gap-2"><BedDouble className="size-4 shrink-0" aria-hidden="true" />{PROPERTY_TYPE_LABELS[property.propertyType]}</li>
-          <li className="flex items-center gap-2"><Bus className="size-4 shrink-0" aria-hidden="true" />Transport: {property.transportAccess} (demo rating)</li>
+          <li className="flex items-center gap-2">
+            <MapPin className="size-4 shrink-0" aria-hidden="true" />
+            {property.area}
+          </li>
+          <li className="flex items-center gap-2">
+            <BedDouble className="size-4 shrink-0" aria-hidden="true" />
+            {PROPERTY_TYPE_LABELS[property.propertyType]}
+          </li>
+          <li className="flex items-center gap-2">
+            <Bus className="size-4 shrink-0" aria-hidden="true" />
+            Transport: {property.transportAccess} (demo rating)
+          </li>
         </ul>
         <div className="mt-auto flex items-end justify-between gap-3 border-t border-border pt-3">
           <div>
@@ -118,17 +139,27 @@ export function CostTable({ costs, caption }: { costs: CostBreakdown; caption?: 
   ];
   return (
     <table className="w-full text-sm">
-      {caption ? <caption className="mb-2 text-left text-xs text-muted-foreground">{caption}</caption> : null}
+      {caption ? (
+        <caption className="mb-2 text-left text-xs text-muted-foreground">{caption}</caption>
+      ) : null}
       <tbody>
         {rows.map(([label, amount]) => (
           <tr key={label} className="border-b border-border">
-            <th scope="row" className="py-2 pr-3 text-left font-normal text-muted-foreground">{label}</th>
-            <td className="py-2 text-right font-medium tabular-nums text-foreground">{formatNaira(amount)}</td>
+            <th scope="row" className="py-2 pr-3 text-left font-normal text-muted-foreground">
+              {label}
+            </th>
+            <td className="py-2 text-right font-medium tabular-nums text-foreground">
+              {formatNaira(amount)}
+            </td>
           </tr>
         ))}
         <tr>
-          <th scope="row" className="pt-3 pr-3 text-left font-semibold text-foreground">Estimated total to move in</th>
-          <td className="pt-3 text-right text-lg font-bold tabular-nums text-primary">{formatNaira(costs.total)}</td>
+          <th scope="row" className="pt-3 pr-3 text-left font-semibold text-foreground">
+            Estimated total to move in
+          </th>
+          <td className="pt-3 text-right text-lg font-bold tabular-nums text-primary">
+            {formatNaira(costs.total)}
+          </td>
         </tr>
       </tbody>
     </table>

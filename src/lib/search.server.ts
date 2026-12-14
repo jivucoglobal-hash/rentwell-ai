@@ -2,7 +2,14 @@ import { streamResponse } from "@lovable.dev/ai-gateway";
 import { z } from "zod";
 
 import { supabaseAdmin } from "@/integrations/supabase/client.server";
-import { AMENITY_KEYS, AREAS, PROPERTY_TYPES, formatNaira, type Requirements } from "./domain";
+import {
+  AMENITY_KEYS,
+  AMENITY_LABELS,
+  AREAS,
+  PROPERTY_TYPES,
+  formatNaira,
+  type Requirements,
+} from "./domain";
 import { matchProperties, type Match, type MatchResult } from "./matching";
 import { parseRequest } from "./parse-request";
 import { fetchProperties } from "./properties.server";
@@ -123,7 +130,9 @@ async function extractWithAi(
   });
   const parsed = extractionSchema.parse(JSON.parse(raw));
   const budget =
-    parsed.budget_naira !== null && parsed.budget_naira >= 1_000 && parsed.budget_naira <= 50_000_000
+    parsed.budget_naira !== null &&
+    parsed.budget_naira >= 1_000 &&
+    parsed.budget_naira <= 50_000_000
       ? Math.round(parsed.budget_naira)
       : null;
   return {
@@ -155,7 +164,13 @@ function matchFacts(m: Match) {
   };
 }
 
-/** Rejects AI text that mentions a code or naira amount that is not in the records it was given. */
+/** Amenity and area names the AI may mention only when they appear in the records it was given. */
+const GROUNDED_TERMS = [...Object.values(AMENITY_LABELS), ...AREAS].map((t) => t.toLowerCase());
+
+/**
+ * Rejects AI text that mentions a listing code, naira amount, amenity or area
+ * that is not in the records it was given.
+ */
 export function isGrounded(summary: string, facts: string): boolean {
   const allowedNumbers = new Set((facts.match(/\d[\d,]*/g) ?? []).map((n) => n.replace(/,/g, "")));
   for (const n of summary.match(/\d[\d,]{3,}/g) ?? []) {
@@ -163,6 +178,11 @@ export function isGrounded(summary: string, facts: string): boolean {
   }
   for (const code of summary.match(/RW-DEMO-\d+/gi) ?? []) {
     if (!facts.includes(code.toUpperCase())) return false;
+  }
+  const lowerSummary = summary.toLowerCase();
+  const lowerFacts = facts.toLowerCase();
+  for (const term of GROUNDED_TERMS) {
+    if (lowerSummary.includes(term) && !lowerFacts.includes(term)) return false;
   }
   return true;
 }
@@ -244,5 +264,12 @@ export async function runSearch(query: string): Promise<SearchResult> {
   } catch (error) {
     console.error("AI summary failed; showing rule-based explanations only", error);
   }
-  return { ...result, mode: "ai", fallbackReason: null, requirements, aiSummary, isHousingRequest: true };
+  return {
+    ...result,
+    mode: "ai",
+    fallbackReason: null,
+    requirements,
+    aiSummary,
+    isHousingRequest: true,
+  };
 }

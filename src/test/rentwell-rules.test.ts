@@ -109,7 +109,14 @@ describe("property matching", () => {
 
   it("flags when fees push the move-in cost above the stated budget", () => {
     const result = matchProperties(
-      [property({ nearUniversity: true, annualRent: 350_000, agencyFee: 35_000, legalFee: 35_000 })],
+      [
+        property({
+          nearUniversity: true,
+          annualRent: 350_000,
+          agencyFee: 35_000,
+          legalFee: 35_000,
+        }),
+      ],
       req,
     );
     expect(result.recommended[0]?.withinBudget).toBe(true);

@@ -27,7 +27,10 @@ export function ensureVisitorId(): string {
 export async function usageKey(): Promise<string> {
   const ip = getRequestHeader("cf-connecting-ip") ?? getRequestIP({ xForwardedFor: true });
   if (!ip) return `visitor:${ensureVisitorId()}`;
-  const digest = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(`rentwell-ai:${ip}`));
+  const digest = await crypto.subtle.digest(
+    "SHA-256",
+    new TextEncoder().encode(`rentwell-ai:${ip}`),
+  );
   const hex = [...new Uint8Array(digest)].map((b) => b.toString(16).padStart(2, "0")).join("");
   return `ip:${hex.slice(0, 32)}`;
 }

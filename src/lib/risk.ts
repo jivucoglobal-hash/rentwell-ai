@@ -4,8 +4,16 @@ import type { Property, PropertyType } from "./domain";
 
 export const WARNING_SIGNS = [
   { id: "pay_before_viewing", label: "I am asked to pay before seeing the property", weight: 3 },
-  { id: "inspection_fee", label: "An inspection or registration fee is demanded before viewing", weight: 2 },
-  { id: "cash_only", label: "Only cash or a personal account is accepted, with no receipt", weight: 2 },
+  {
+    id: "inspection_fee",
+    label: "An inspection or registration fee is demanded before viewing",
+    weight: 2,
+  },
+  {
+    id: "cash_only",
+    label: "Only cash or a personal account is accepted, with no receipt",
+    weight: 2,
+  },
   { id: "no_documents", label: "No ownership or authority-to-let documents are shown", weight: 3 },
   { id: "pressure", label: "I am pressured to pay today because others are waiting", weight: 2 },
   { id: "no_landlord", label: "I am not allowed to meet or speak with the landlord", weight: 2 },
@@ -56,7 +64,8 @@ export function assessRisk(input: RiskInput, properties: Property[]): RiskAssess
   if (input.quotedRent && input.quotedRent > 0 && input.area && input.propertyType) {
     const lowest = lowestComparableRent(properties, input.area, input.propertyType);
     if (lowest === null) {
-      priceNote = "No comparable demonstration listing exists for this area and property type, so the price could not be compared.";
+      priceNote =
+        "No comparable demonstration listing exists for this area and property type, so the price could not be compared.";
     } else if (input.quotedRent < lowest * 0.7) {
       points += 2;
       reasons.push("The quoted rent is far below comparable demonstration listings");
@@ -66,6 +75,7 @@ export function assessRisk(input: RiskInput, properties: Property[]): RiskAssess
     }
   }
 
-  const level: RiskLevel = points === 0 ? "none_selected" : points >= 3 ? "high_caution" : "some_caution";
+  const level: RiskLevel =
+    points === 0 ? "none_selected" : points >= 3 ? "high_caution" : "some_caution";
   return { level, points, reasons, priceNote };
 }
