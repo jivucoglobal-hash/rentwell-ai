@@ -48,5 +48,6 @@ use the editor.
 - Business rules are tested in `src/test/rentwell-rules.test.ts`; the server search path (limits, fallback, grounding) in `src/test/search-server.test.ts` with the AI gateway mocked. Why: no test may spend real AI requests.
 - `isGrounded` rejects listing codes, naira amounts, amenity labels and area names absent from the facts given to the AI; new fact types shown to renters must be added to it. Why: explanations must never state what the records do not.
 - AI answers are cached per tab in `src/lib/search-cache.ts` (AI mode only). Why: reloads must not spend AI requests, and basic-mode answers must retry the AI.
+- Routes read page-address values only through `textParams` in `src/lib/search-params.ts`, never a text-only schema. Why: the router turns `?q=12345` into a number, and a text-only schema showed an error page.
 - `src/components/ui` holds only components that are imported; add a shadcn component and its package when first used. Why: unused template code was removed for code-quality review.
 - Repository documents (README, ARCHITECTURE, SPRINT_CONTRIBUTIONS, AI_DISCLOSURE, SECURITY, TEST_REPORT, CHANGELOG, DEMO_GUIDE) record only verified facts with real timestamps; update TEST_REPORT and CHANGELOG with each change. Why: competition rules and the owner forbid invented results or history.

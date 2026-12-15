@@ -29,6 +29,16 @@ Review date: 14 December 2026, repeated at 18:43 WAT after the final optimizatio
 - **Personal data:** none collected. There are no accounts and no uploads. The app stores an anonymous cookie for saved homes and a one-way scrambled network address for the daily limit and the saved-homes cap.
 - **Saved homes:** capped at 50 per browser and 500 per network in one locked database step, so dropping the cookie does not give a fresh allowance (deep scan warning of 15 December 2026, fixed the same day).
 
+## Limits of the saved-homes cap
+
+The cap limits how many rows one source can add to the database. It is a volume control for a demonstration, not an identity check.
+
+- People on one network (a campus, an office, a mobile carrier that shares addresses) share the 500 allowance. If it is used up, others on that network cannot save until homes are removed; they can still search, browse, compare and calculate.
+- Someone who changes network and clears their cookie gets a fresh allowance, so a determined caller with many networks is not stopped.
+- Where the server cannot see a network address, all such visitors share one key and one allowance.
+- A saved list still belongs to the browser cookie. Clearing cookies loses the list; the rows stay in the database and keep counting towards the network's allowance. There is no automatic clean-up.
+- Both numbers are settings (`saved_limit_per_visitor`, `saved_limit_per_network`) and can be changed without a code change.
+
 ## Open items
 
 | Level         | Item                                                                                                                                                                                                             |
@@ -37,6 +47,7 @@ Review date: 14 December 2026, repeated at 18:43 WAT after the final optimizatio
 | Low           | These are simple database-backed limits for a demonstration. There is no bot detection or challenge, and a caller using many networks is held only by the 500 global limit, which they could use up for the day. |
 | Low           | Judges on one network share the per-network limits. 30 a minute and 100 a day were chosen to leave room for a panel; both can be raised in `app_settings`.                                                       |
 | Low           | `esbuild` (moderate) and `minimatch` (low) advisories in developer tools only. They are not part of the running app.                                                                                             |
+| Low           | The saved-homes cap has the limits listed above.                                                                                                                                                                 |
 | Informational | The database linter notes that private tables have row-level security on with no rule. This is the intended lock: no public access at all.                                                                       |
 | Informational | The visitor cookie uses `SameSite=None; Secure; HttpOnly` so it works inside the preview frame. Server functions are protected against cross-site requests.                                                      |
 

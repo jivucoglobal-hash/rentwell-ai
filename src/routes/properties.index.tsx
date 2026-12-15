@@ -1,21 +1,17 @@
 import { useSuspenseQuery } from "@tanstack/react-query";
 import { createFileRoute } from "@tanstack/react-router";
-import { z } from "zod";
 
 import { PropertyCard } from "@/components/property-bits";
 import { SaveButton } from "@/components/save-button";
 import { PageHeader } from "@/components/site-chrome";
 import { AREAS, PROPERTY_TYPES, PROPERTY_TYPE_LABELS, formatNaira } from "@/lib/domain";
 import { propertiesQuery } from "@/lib/queries";
+import { textParams } from "@/lib/search-params";
 
 const RENT_STEPS = [150_000, 250_000, 350_000, 500_000, 750_000, 1_000_000, 1_500_000];
 
 export const Route = createFileRoute("/properties/")({
-  validateSearch: z.object({
-    area: z.string().optional(),
-    type: z.string().optional(),
-    max: z.string().optional(),
-  }),
+  validateSearch: (search: Record<string, unknown>) => textParams(search, ["area", "type", "max"]),
   head: () => ({
     meta: [
       { title: "Browse demonstration listings in Calabar — Rentwell AI" },

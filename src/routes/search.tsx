@@ -3,7 +3,6 @@ import { Link, createFileRoute } from "@tanstack/react-router";
 import { useServerFn } from "@tanstack/react-start";
 import { AlertTriangle, Check, Info, Loader2, Sparkles, Wrench, X } from "lucide-react";
 import { useEffect, useState } from "react";
-import { z } from "zod";
 
 import { PropertyCard, RiskFlagList } from "@/components/property-bits";
 import { SaveButton } from "@/components/save-button";
@@ -14,9 +13,10 @@ import { AMENITY_LABELS, PROPERTY_TYPE_LABELS, formatNaira, type Requirements } 
 import type { Match } from "@/lib/matching";
 import { searchHomes } from "@/lib/properties.functions";
 import { cacheSearch, readCachedSearch } from "@/lib/search-cache";
+import { textParams } from "@/lib/search-params";
 
 export const Route = createFileRoute("/search")({
-  validateSearch: z.object({ q: z.string().optional() }),
+  validateSearch: (search: Record<string, unknown>) => textParams(search, ["q"]),
   head: () => ({
     meta: [
       { title: "Your home matches — Rentwell AI" },

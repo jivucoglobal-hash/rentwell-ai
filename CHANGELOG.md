@@ -2,6 +2,17 @@
 
 Times are West Africa Time.
 
+## 15 December 2026, 18:10–18:20 — hand-typed page addresses
+
+### Fixed
+
+- A hand-typed address holding only a number, such as `/search?q=12345`, `/properties?max=150000` or `/compare?codes=123`, showed an error page. The router reads such a value as a number, and the pages accepted text only. Address values are now read through `src/lib/search-params.ts`: numbers and true/false are read as the text that was typed, and anything else (a list, an object, an empty value) counts as not given, so the page shows its normal empty state. Found in the audit of 15 December.
+
+### Added
+
+- 3 automated tests for hand-typed addresses (44 in total).
+- The limits of the network-based saved-homes cap are written down in SECURITY.md and the README.
+
 ## 15 December 2026, 18:02–18:06 — saved-homes cap
 
 ### Changed

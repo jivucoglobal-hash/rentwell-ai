@@ -75,7 +75,7 @@ git clone <this-repository-url>
 cd <repository-name>
 bun install
 bun run dev      # http://localhost:8080
-bun run test     # 41 automated tests
+bun run test     # 44 automated tests
 bun run lint     # formatting and code rules
 bun run build    # production build
 ```
@@ -113,15 +113,15 @@ Official sprint start: 14 December 2026, 16:00 WAT. The full record with commit 
 - Dedicated backend with 26 fictional listings, 6 area profiles and 8 AI-generated photos
 - Server-enforced AI limits and burst protection, tested under simultaneous requests
 - AI time limits, shared reuse of AI answers, honest handling of unknown places and features
-- 41 automated tests
+- 44 automated tests
 
-## Test results (14 December 2026)
+## Test results (14 and 15 December 2026)
 
 Full details in [TEST_REPORT.md](TEST_REPORT.md).
 
 | Check                                                                        | Result                                                                                 |
 | ---------------------------------------------------------------------------- | -------------------------------------------------------------------------------------- |
-| Automated tests (costs, request reading, matching, risk, server search path) | 41 of 41 passed                                                                        |
+| Automated tests (costs, request reading, matching, risk, server search path) | 44 of 44 passed                                                                        |
 | Type check and code rules                                                    | Passed                                                                                 |
 | English, two Pidgin, ambiguous, impossible-budget and no-match requests      | Passed in a browser with the live AI; no invented listing in any answer                |
 | Unknown feature (swimming pool, gym) and unknown place (Lekki)               | Passed: shown as unmet on every listing; "no listing meets every requirement"          |
@@ -133,6 +133,8 @@ Full details in [TEST_REPORT.md](TEST_REPORT.md).
 | Identical request from a fresh browser with the allowance at 0               | Passed: served from the stored AI answer                                               |
 | 20, 50 and 100 simultaneous basic searches (development preview)             | No errors; median 0.73 s, 0.68 s, 0.98 s                                               |
 | Full visitor journey, calculator, risk check, compare, saved homes           | Passed                                                                                 |
+| Hand-typed and malformed page addresses (15 December)                        | Passed: normal page every time, no error page                                          |
+| Saved-homes cap: fresh browser on the same network at the cap (15 December)  | Passed: refused; works again when the cap is restored                                  |
 | Accessibility rules on 10 pages at desktop and phone width (axe-core)        | 0 violations after fixes                                                               |
 | Keyboard-only search                                                         | Passed                                                                                 |
 | Internal links                                                               | 41 checked, none broken                                                                |
@@ -143,6 +145,7 @@ Full details in [TEST_REPORT.md](TEST_REPORT.md).
 
 - All data is fictional; there are no real landlords, bookings or payments.
 - No sign-in. Saved homes are tied to a browser cookie and are lost if cookies are cleared.
+- Saving is capped at 50 homes per browser and 500 per network. People on one network share the 500, and someone who changes network and clears cookies gets a fresh allowance. Details in [SECURITY.md](SECURITY.md).
 - AI limits are counted per network, so people on one network share an allowance. They are simple controls suitable for a demonstration, not hardened against determined abuse.
 - Load was measured only on the development preview, up to 100 simultaneous requests. Search ranks all available listings in memory, and the browse page is not paginated.
 - A timed-out AI call may still be charged by the AI service.

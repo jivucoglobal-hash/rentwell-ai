@@ -1,7 +1,6 @@
 import { useSuspenseQuery } from "@tanstack/react-query";
 import { Link, createFileRoute } from "@tanstack/react-router";
 import { Check, Minus } from "lucide-react";
-import { z } from "zod";
 
 import { PageHeader } from "@/components/site-chrome";
 import { propertyCosts } from "@/lib/costs";
@@ -14,9 +13,10 @@ import {
 } from "@/lib/domain";
 import { propertyImage } from "@/lib/images";
 import { propertiesQuery } from "@/lib/queries";
+import { textParams } from "@/lib/search-params";
 
 export const Route = createFileRoute("/compare")({
-  validateSearch: z.object({ codes: z.string().optional() }),
+  validateSearch: (search: Record<string, unknown>) => textParams(search, ["codes"]),
   head: () => ({
     meta: [
       { title: "Compare homes side by side — Rentwell AI" },
