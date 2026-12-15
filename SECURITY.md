@@ -60,3 +60,17 @@ Penetration testing by a third party; load or denial-of-service resistance. On t
 ## Reporting
 
 Report a concern to the project owner, JIVU & CO.
+
+## Deep security scan of 15 December 2026, 18:37 (commit `12eaaa6`)
+
+No critical finding. Five warnings, all left open and none corrected:
+
+| Warning                                                                      | Assessment                                                                                                                                                                                                                              |
+| ---------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| A caller who makes new cookies can pass the 50-per-browser cap               | Accepted: the 500-per-network cap still applies (tested). The list holds only codes of fictional listings.                                                                                                                              |
+| Anyone who knows another visitor's cookie value can read their saved homes   | Accepted for a demonstration without accounts: the value is a random 36-character identifier kept in a cookie that page scripts cannot read; it is not shown anywhere. The list holds only codes of fictional listings.                 |
+| Anyone who knows another visitor's cookie value can remove their saved homes | Same as above.                                                                                                                                                                                                                          |
+| A caller could send a false network address to avoid the AI limits           | Tested on the published site at 18:40: a made-up forwarded address was ignored (the search counted under the real address) and a made-up `cf-connecting-ip` header was refused (403). The 500-per-day platform cap applies in any case. |
+| A caller could make searches count against another visitor                   | Same test: the false address was not used. Visitors who genuinely share one network share one allowance, by design.                                                                                                                     |
+
+A product with real users would need accounts to close the cookie-based warnings.

@@ -2,6 +2,10 @@
 
 Times are West Africa Time.
 
+## 15 December 2026, 18:42 — final checks
+
+- No code changed. 44 of 44 tests passed; deep security scan of `12eaaa6` returned no critical finding and five warnings, recorded with their assessment in SECURITY.md; published site re-tested at the new address (TEST_REPORT.md).
+
 ## 15 December 2026, 18:32 — address renamed
 
 ### Changed
