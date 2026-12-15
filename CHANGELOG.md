@@ -2,6 +2,12 @@
 
 Times are West Africa Time.
 
+## 15 December 2026, 18:32 — address renamed
+
+### Changed
+
+- At the owner's request the published address was renamed from `pixel-perfect-replay-51758.lovable.app` to <https://rentwell-ai.lovable.app>. The README, `robots.txt` and the sitemap now use the new address. Earlier entries keep the address that was true when they were written.
+
 ## 15 December 2026, 18:22 — publication
 
 ### Added

@@ -3,7 +3,7 @@ import { getRouterInstance } from "@tanstack/react-start";
 import { sitemapStaticPaths, sitemapXML, type SitemapEntry } from "@/lib/sitemap";
 
 // The public address of this hackathon edition. Change it here if the address is renamed.
-const BASE_URL = "https://pixel-perfect-replay-51758.lovable.app";
+const BASE_URL = "https://rentwell-ai.lovable.app";
 
 export const Route = createFileRoute("/sitemap.xml")({
   staticData: { sitemap: false },

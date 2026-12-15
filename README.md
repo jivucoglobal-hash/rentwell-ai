@@ -6,7 +6,7 @@ Rentwell AI is an intelligent housing discovery and decision-making assistant. A
 
 This repository is the dedicated edition built for **Calabar Build Hackathon 2026** (Tech Conference Calabar). The demonstration focuses on Calabar, Cross River State, Nigeria.
 
-**Live demonstration:** <https://pixel-perfect-replay-51758.lovable.app> (no account needed)
+**Live demonstration:** <https://rentwell-ai.lovable.app> (no account needed)
 
 > **Demonstration data only.** Every listing, price, photo and neighbourhood profile in this app is fictional. No property shown is available to rent and none has been physically verified. Photos are AI-generated.
 
@@ -86,7 +86,7 @@ bun run build    # production build
 
 **What works on a fresh copy without private keys** (tested 14 December 2026): browsing and filtering listings, listing pages and cost tables, the rent calculator, the risk check, neighbourhoods, comparison, and search in basic mode.
 
-**What needs the server keys**, which are managed by Lovable and cannot be shared: AI search and saved homes. To see those, use the live demonstration at <https://pixel-perfect-replay-51758.lovable.app>.
+**What needs the server keys**, which are managed by Lovable and cannot be shared: AI search and saved homes. To see those, use the live demonstration at <https://rentwell-ai.lovable.app>.
 
 **Using your own backend.** A judge who wants AI search and saved homes on a local copy needs a Lovable project of their own: import the repository into Lovable, enable Lovable Cloud, and apply the files in `drizzle/migrations/` in order. That creates the tables, access rules, limits and all fictional records, and Lovable supplies the two server keys. Without Lovable, a PostgreSQL-compatible Supabase project and an AI key would need small code changes that are not provided here.
 

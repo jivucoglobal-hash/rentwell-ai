@@ -25,7 +25,7 @@
 
 - [x] Event name: Calabar Build Hackathon 2026
 - [x] Connect GitHub (private repository) — done by the owner, `jivucoglobal-hash/rentwell-ai`
-- [x] Publish the app — published 15 Dec 2026, 18:21 WAT, https://pixel-perfect-replay-51758.lovable.app
+- [x] Publish the app — published 15 Dec 2026, 18:21 WAT; address renamed 18:32 WAT to https://rentwell-ai.lovable.app
 - [x] Sitemap (list of pages for search engines)
 - [ ] Make the repository public — authorized 15 Dec; only the owner can do it, in GitHub → Settings → Danger Zone → Change visibility
 - [ ] Verified neighbourhood facts — needs sources

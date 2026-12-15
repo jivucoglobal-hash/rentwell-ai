@@ -13,4 +13,4 @@ Allow: /
 User-agent: *
 Allow: /
 
-Sitemap: https://pixel-perfect-replay-51758.lovable.app/sitemap.xml
+Sitemap: https://rentwell-ai.lovable.app/sitemap.xml
