@@ -131,6 +131,15 @@ Run at 17:45 on the earlier code and not repeated: listings page (26 listings), 
 
 Basic security scan: no issues. Package scan: no known weaknesses in 20 production packages. Search of the full history for private keys: none. The deep scan (17:40, no findings) was not repeated. See SECURITY.md.
 
+## Saved-homes cap (15 December 2026, 18:04, Chromium)
+
+| Check                                                                        | Result                                              |
+| ---------------------------------------------------------------------------- | --------------------------------------------------- |
+| Network cap temporarily set to 1: first browser saves a home                 | Passed                                              |
+| Same network, fresh browser with a new cookie tries to save                  | Passed: refused, with the "could not update" notice |
+| Cap restored to its normal value: fresh browser saves, then removes the home | Passed                                              |
+| Automated tests and code rules after the change                              | 41 of 41 passed; 0 errors                           |
+
 ## Not tested
 
 - The published site (not yet published) and any production deployment.

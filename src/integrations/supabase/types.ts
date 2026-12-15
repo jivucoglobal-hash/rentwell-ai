@@ -199,17 +199,20 @@ export type Database = {
       saved_properties: {
         Row: {
           created_at: string
+          network_key: string | null
           property_code: string
           visitor_id: string
         }
         ComputedFields: never
         Insert: {
           created_at?: string
+          network_key?: string | null
           property_code: string
           visitor_id: string
         }
         Update: {
           created_at?: string
+          network_key?: string | null
           property_code?: string
           visitor_id?: string
         }
@@ -229,6 +232,14 @@ export type Database = {
     }
     Functions: {
       consume_ai_request: { Args: { p_visitor_key: string }; Returns: string }
+      save_property: {
+        Args: {
+          p_network_key: string
+          p_property_code: string
+          p_visitor_id: string
+        }
+        Returns: string
+      }
     }
     Enums: {
       [_ in never]: never

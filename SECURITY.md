@@ -26,7 +26,8 @@ Review date: 14 December 2026, repeated at 18:43 WAT after the final optimizatio
 - **Limit key:** the caller's network address, one-way scrambled. A cookie is never used for limits, because a caller can discard it. A test found that simultaneous first visits could each receive a fresh allowance when the address was unknown; such callers now share one allowance.
 - **Duplicate requests:** an identical request within 30 minutes is served from a stored answer, with no AI call. Stored under a fingerprint; the renter's text is not kept.
 - **AI time limit:** AI calls are cancelled after 10 seconds (reading) and 8 seconds (explanation), then basic search or rule-based explanations take over.
-- **Personal data:** none collected. There are no accounts and no uploads. The app stores an anonymous cookie for saved homes and a one-way scrambled network address for the daily limit.
+- **Personal data:** none collected. There are no accounts and no uploads. The app stores an anonymous cookie for saved homes and a one-way scrambled network address for the daily limit and the saved-homes cap.
+- **Saved homes:** capped at 50 per browser and 500 per network in one locked database step, so dropping the cookie does not give a fresh allowance (deep scan warning of 15 December 2026, fixed the same day).
 
 ## Open items
 

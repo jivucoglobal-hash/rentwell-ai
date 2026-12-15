@@ -2,6 +2,12 @@
 
 Times are West Africa Time.
 
+## 15 December 2026, 18:02–18:06 — saved-homes cap
+
+### Changed
+
+- Saving a home now goes through one locked database step (`save_property`) that enforces 50 homes per browser and 500 per network. Previously the cap was counted per cookie only, so clearing the cookie gave a fresh allowance (reported by the deep security scan of 15 December, warning level). Both caps can be adjusted in `app_settings` (`saved_limit_per_visitor`, `saved_limit_per_network`).
+
 ## 14 December 2026, 18:31–18:45 — final optimization round
 
 ### Added

@@ -24,7 +24,7 @@ export function ensureVisitorId(): string {
 }
 
 /**
- * Key for the AI limits: the caller's network address, hashed. A cookie is never used here,
+ * Key for the AI limits and the saved-homes cap: the caller's network address, hashed. A cookie is never used here,
  * because a caller can drop it (or race it with simultaneous first requests) to get a fresh
  * allowance. If the address is unknown, all such callers share one allowance.
  */

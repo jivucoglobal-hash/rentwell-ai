@@ -15,6 +15,13 @@
       "when": 1797269493390,
       "tag": "0001_ai_burst_protection_cache_timeouts",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1797354177594,
+      "tag": "0002_saved_homes_network_cap",
+      "breakpoints": true
     }
   ]
 }

@@ -43,6 +43,7 @@ use the editor.
 - AI answers are shared in `ai_search_cache` under a fingerprint; bump `ANSWER_VERSION` in `ai-guard.server.ts` whenever the AI instructions change. Why: answers read under old instructions must not be reused.
 - A request for a place or feature the records cannot hold is flagged (`outsideKnownAreas`, `unrecordedFeature`) and scored as unmet; never map it to something similar. Why: no listing may appear to meet a requirement it does not.
 - `ai_usage`, `ai_burst`, `ai_search_cache`, `app_settings` and `saved_properties` have no public access; only server code with the admin client touches them, scoped to the caller's httpOnly visitor cookie. Why: no accounts in the demo.
+- Homes are saved only through the `save_property` database function, which caps saves per visitor cookie and per hashed network address. Why: a cookie-only cap is reset by dropping the cookie.
 - All listings, images and neighbourhood profiles are fictional and labelled as demonstration content in the UI; unknown neighbourhood facts show "Information not yet verified". Why: owner's honesty rules.
 - Business rules are tested in `src/test/rentwell-rules.test.ts`; the server search path (limits, fallback, grounding) in `src/test/search-server.test.ts` with the AI gateway mocked. Why: no test may spend real AI requests.
 - `isGrounded` rejects listing codes, naira amounts, amenity labels and area names absent from the facts given to the AI; new fact types shown to renters must be added to it. Why: explanations must never state what the records do not.
