@@ -16,6 +16,7 @@ import { propertiesQuery } from "@/lib/queries";
 import { textParams } from "@/lib/search-params";
 
 export const Route = createFileRoute("/compare")({
+  staticData: { sitemap: false },
   validateSearch: (search: Record<string, unknown>) => textParams(search, ["codes"]),
   head: () => ({
     meta: [

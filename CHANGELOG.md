@@ -2,6 +2,13 @@
 
 Times are West Africa Time.
 
+## 15 December 2026, 18:22 — publication
+
+### Added
+
+- Published at <https://pixel-perfect-replay-51758.lovable.app> with the owner's written authorization of 18:09.
+- `/sitemap.xml` listing the five public pages (home, browse, affordability, neighbourhoods, risk check); search results, saved homes, comparison and individual fictional listings are left out. `robots.txt` points to it.
+
 ## 15 December 2026, 18:10–18:20 — hand-typed page addresses
 
 ### Fixed

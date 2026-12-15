@@ -16,6 +16,7 @@ import { cacheSearch, readCachedSearch } from "@/lib/search-cache";
 import { textParams } from "@/lib/search-params";
 
 export const Route = createFileRoute("/search")({
+  staticData: { sitemap: false },
   validateSearch: (search: Record<string, unknown>) => textParams(search, ["q"]),
   head: () => ({
     meta: [

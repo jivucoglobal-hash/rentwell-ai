@@ -11,6 +11,7 @@ import { textParams } from "@/lib/search-params";
 const RENT_STEPS = [150_000, 250_000, 350_000, 500_000, 750_000, 1_000_000, 1_500_000];
 
 export const Route = createFileRoute("/properties/")({
+  staticData: { sitemap: true },
   validateSearch: (search: Record<string, unknown>) => textParams(search, ["area", "type", "max"]),
   head: () => ({
     meta: [

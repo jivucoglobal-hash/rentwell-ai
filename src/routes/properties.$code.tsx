@@ -17,6 +17,7 @@ import { propertyImage } from "@/lib/images";
 import { neighbourhoodsQuery, propertyQuery } from "@/lib/queries";
 
 export const Route = createFileRoute("/properties/$code")({
+  staticData: { sitemap: false },
   loader: async ({ context, params }) => {
     const [property] = await Promise.all([
       context.queryClient.ensureQueryData(propertyQuery(params.code)),

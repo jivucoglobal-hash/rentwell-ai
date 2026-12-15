@@ -9,6 +9,7 @@ import { Button } from "@/components/ui/button";
 import { propertiesQuery, savedQuery } from "@/lib/queries";
 
 export const Route = createFileRoute("/saved")({
+  staticData: { sitemap: false },
   head: () => ({
     meta: [
       { title: "Saved homes — Rentwell AI" },

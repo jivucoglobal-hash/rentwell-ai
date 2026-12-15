@@ -10,6 +10,7 @@ import { propertiesQuery } from "@/lib/queries";
 import { WARNING_SIGNS, assessRisk, type WarningSignId } from "@/lib/risk";
 
 export const Route = createFileRoute("/risk-check")({
+  staticData: { sitemap: true },
   head: () => ({
     meta: [
       { title: "Rentwell Fraud Shield: check rental risk — Rentwell AI" },

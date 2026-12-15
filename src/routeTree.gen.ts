@@ -16,6 +16,7 @@ import { Route as NeighbourhoodsRouteImport } from './routes/neighbourhoods'
 import { Route as RiskCheckRouteImport } from './routes/risk-check'
 import { Route as SavedRouteImport } from './routes/saved'
 import { Route as SearchRouteImport } from './routes/search'
+import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 import { Route as PropertiesIndexRouteImport } from './routes/properties.index'
 import { Route as PropertiesCodeRouteImport } from './routes/properties.$code'
 
@@ -54,6 +55,11 @@ const SearchRoute = SearchRouteImport.update({
   path: '/search',
   getParentRoute: () => rootRouteImport,
 } as any)
+const SitemapDotxmlRoute = SitemapDotxmlRouteImport.update({
+  id: '/sitemap.xml',
+  path: '/sitemap.xml',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const PropertiesIndexRoute = PropertiesIndexRouteImport.update({
   id: '/properties/',
   path: '/properties/',
@@ -73,6 +79,7 @@ export interface FileRoutesByFullPath {
   '/risk-check': typeof RiskCheckRoute
   '/saved': typeof SavedRoute
   '/search': typeof SearchRoute
+  '/sitemap.xml': typeof SitemapDotxmlRoute
   '/properties/$code': typeof PropertiesCodeRoute
   '/properties/': typeof PropertiesIndexRoute
 }
@@ -84,6 +91,7 @@ export interface FileRoutesByTo {
   '/risk-check': typeof RiskCheckRoute
   '/saved': typeof SavedRoute
   '/search': typeof SearchRoute
+  '/sitemap.xml': typeof SitemapDotxmlRoute
   '/properties/$code': typeof PropertiesCodeRoute
   '/properties': typeof PropertiesIndexRoute
 }
@@ -96,6 +104,7 @@ export interface FileRoutesById {
   '/risk-check': typeof RiskCheckRoute
   '/saved': typeof SavedRoute
   '/search': typeof SearchRoute
+  '/sitemap.xml': typeof SitemapDotxmlRoute
   '/properties/$code': typeof PropertiesCodeRoute
   '/properties/': typeof PropertiesIndexRoute
 }
@@ -109,6 +118,7 @@ export interface FileRouteTypes {
     | '/risk-check'
     | '/saved'
     | '/search'
+    | '/sitemap.xml'
     | '/properties/$code'
     | '/properties/'
   fileRoutesByTo: FileRoutesByTo
@@ -120,6 +130,7 @@ export interface FileRouteTypes {
     | '/risk-check'
     | '/saved'
     | '/search'
+    | '/sitemap.xml'
     | '/properties/$code'
     | '/properties'
   id:
@@ -131,6 +142,7 @@ export interface FileRouteTypes {
     | '/risk-check'
     | '/saved'
     | '/search'
+    | '/sitemap.xml'
     | '/properties/$code'
     | '/properties/'
   fileRoutesById: FileRoutesById
@@ -143,6 +155,7 @@ export interface RootRouteChildren {
   RiskCheckRoute: typeof RiskCheckRoute
   SavedRoute: typeof SavedRoute
   SearchRoute: typeof SearchRoute
+  SitemapDotxmlRoute: typeof SitemapDotxmlRoute
   PropertiesCodeRoute: typeof PropertiesCodeRoute
   PropertiesIndexRoute: typeof PropertiesIndexRoute
 }
@@ -198,6 +211,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof SearchRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/sitemap.xml': {
+      id: '/sitemap.xml'
+      path: '/sitemap.xml'
+      fullPath: '/sitemap.xml'
+      preLoaderRoute: typeof SitemapDotxmlRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/properties/': {
       id: '/properties/'
       path: '/properties'
@@ -223,6 +243,7 @@ const rootRouteChildren: RootRouteChildren = {
   RiskCheckRoute: RiskCheckRoute,
   SavedRoute: SavedRoute,
   SearchRoute: SearchRoute,
+  SitemapDotxmlRoute: SitemapDotxmlRoute,
   PropertiesCodeRoute: PropertiesCodeRoute,
   PropertiesIndexRoute: PropertiesIndexRoute,
 }

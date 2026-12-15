@@ -6,6 +6,7 @@ import { formatNaira } from "@/lib/domain";
 import { neighbourhoodsQuery, propertiesQuery } from "@/lib/queries";
 
 export const Route = createFileRoute("/neighbourhoods")({
+  staticData: { sitemap: true },
   head: () => ({
     meta: [
       { title: "Calabar neighbourhoods — Rentwell AI" },

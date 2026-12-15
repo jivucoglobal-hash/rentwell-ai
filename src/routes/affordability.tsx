@@ -4,6 +4,7 @@ import { AffordabilityCalculator } from "@/components/affordability-calculator";
 import { PageHeader } from "@/components/site-chrome";
 
 export const Route = createFileRoute("/affordability")({
+  staticData: { sitemap: true },
   head: () => ({
     meta: [
       { title: "Rent calculator: the real cost to move in — Rentwell AI" },

@@ -1,17 +1,17 @@
 # Security
 
-Review date: 14 December 2026, repeated at 18:43 WAT after the final optimization round. Scope: this hackathon edition only. All tests were non-destructive and used demonstration data.
+Review date: 14 December 2026, repeated at 18:43 WAT after the final optimization round; scans repeated on 15 December 2026. Scope: this hackathon edition only. All tests were non-destructive and used demonstration data.
 
 ## Results
 
-| Check                                       | Result                                                               |
-| ------------------------------------------- | -------------------------------------------------------------------- |
-| Automated security scan, basic              | No issues found                                                      |
-| Automated security scan, deep code analysis | No findings (run at 17:40 WAT, before the final round; not repeated) |
-| Database linter                             | 3 informational notes, all intentional (see below)                   |
-| Secrets in code and full git history        | None found                                                           |
-| Production package advisories               | None after updating `ws` to 8.23.2                                   |
-| Developer-only package advisories           | 2 open (see below)                                                   |
+| Check                                       | Result                                                                                                                                                                 |
+| ------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Automated security scan, basic              | No issues found                                                                                                                                                        |
+| Automated security scan, deep code analysis | 15 December, 18:17 WAT: no critical finding, 2 warnings. One fixed (database wording in an error message); one open and accepted (see "Limits of the saved-homes cap") |
+| Database linter                             | 3 informational notes, all intentional (see below)                                                                                                                     |
+| Secrets in code and full git history        | None found                                                                                                                                                             |
+| Production package advisories               | None after updating `ws` to 8.23.2                                                                                                                                     |
+| Developer-only package advisories           | 2 open (see below)                                                                                                                                                     |
 
 ## Protections in place
 
@@ -28,6 +28,8 @@ Review date: 14 December 2026, repeated at 18:43 WAT after the final optimizatio
 - **AI time limit:** AI calls are cancelled after 10 seconds (reading) and 8 seconds (explanation), then basic search or rule-based explanations take over.
 - **Personal data:** none collected. There are no accounts and no uploads. The app stores an anonymous cookie for saved homes and a one-way scrambled network address for the daily limit and the saved-homes cap.
 - **Saved homes:** capped at 50 per browser and 500 per network in one locked database step, so dropping the cookie does not give a fresh allowance (deep scan warning of 15 December 2026, fixed the same day).
+
+- **Error messages:** when the database refuses a request, visitors see a short plain message; the database's wording is written to the server log only (deep scan warning of 15 December 2026, fixed the same day).
 
 ## Limits of the saved-homes cap
 
