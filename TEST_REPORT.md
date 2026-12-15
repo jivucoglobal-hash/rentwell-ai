@@ -195,7 +195,7 @@ Published at 18:21 from commit `83b6398`. Run once, in one fresh browser with no
 | Neighbourhoods show "Information not yet verified"; `/search?q=12345`; browse page label | Passed                                                                                      |
 | Browser errors during the run                                                            | None                                                                                        |
 
-## Final checks after the address was renamed (15 December 2026, 18:31–18:42, <https://rentwell-ai.lovable.app>)
+## Final checks after the address was renamed (15 December 2026, 18:31–18:39, <https://rentwell-ai.lovable.app>)
 
 The address was renamed at 18:32 and the site published again from commit `c68b458`. The old address now answers "not found".
 
@@ -205,7 +205,7 @@ The address was renamed at 18:32 and the site published again from commit `c68b4
 | Quick security scan                                                                  | No issues                                                                                                                 |
 | Deep security scan of commit `12eaaa6` (finished 18:37)                              | No critical finding; 5 warnings, listed in SECURITY.md, left open                                                         |
 | Public listings: 26 records, all coded `RW-DEMO-`, all marked as demonstration       | Passed; no column holds a name, phone number, email or street address; no phone or email text in any title or description |
-| The same 11-step published-site run as at 18:25, repeated at the new address (18:38) | Passed: every step, AI read all three requests, no browser errors; sitemap and `robots.txt` use the new address           |
+| The same 11-step published-site run as at 18:25, repeated at the new address (18:37) | Passed: every step, AI read all three requests, no browser errors; sitemap and `robots.txt` use the new address           |
 | A search sent with a made-up forwarded network address                               | Counted under the caller's real address (count went from 3 to 4; no new entry)                                            |
 | A request sent with a made-up `cf-connecting-ip` header                              | Refused by the hosting network (403) before reaching the app                                                              |
 
