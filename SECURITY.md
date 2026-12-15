@@ -55,7 +55,7 @@ The cap limits how many rows one source can add to the database. It is a volume 
 
 ## Not tested
 
-Penetration testing by a third party; load or denial-of-service resistance; the published site.
+Penetration testing by a third party; load or denial-of-service resistance. On the published site only the visitor journey was tested; the limit and timeout tests were run on the development preview.
 
 ## Reporting
 

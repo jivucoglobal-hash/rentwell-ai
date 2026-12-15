@@ -163,7 +163,7 @@ Each address was opened directly. "Passed" means the normal page appeared with n
 | Same network, fresh browser with a new cookie tries to save                 | Passed: refused, with the "could not update" notice |
 | Cap restored: fresh browser saves and removes a home; first browser removes | Passed: saved page showed 1, then 0 homes           |
 
-In the development preview the server sees no network address, so every visitor there shares one key.
+In the development preview the server sees no network address, so every visitor there shares one key. On the published site the server does see one: the three AI searches of the 18:25 test were counted under a scrambled address, not under the shared key.
 
 ## Deep security scan (15 December 2026, 18:17) and follow-up (18:19, Chromium)
 
@@ -176,9 +176,28 @@ The scan ran on commit `b46c9a7` and reported no critical finding and two warnin
 
 Automated tests after the fix: 44 of 44 passed; code rules 0 errors. The deep scan was not repeated after the fix.
 
+## Published site (15 December 2026, 18:25, Chromium, <https://pixel-perfect-replay-51758.lovable.app>)
+
+Published at 18:21 from commit `83b6398`. Run once, in one fresh browser with no account.
+
+| Check                                                                                    | Result                                                                                      |
+| ---------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------- |
+| Home page opens without sign-in; demonstration banner shown                              | Passed                                                                                      |
+| Navigation: home, browse, rent calculator, risk check, neighbourhoods, saved homes       | Passed: all 6 open                                                                          |
+| `/sitemap.xml` lists 5 pages and each opens; `robots.txt` points to it                   | Passed                                                                                      |
+| English request (student, self-contained, ₦350,000, transport)                           | Passed: AI read it; 5 matches; AI explanation shown; first match RW-DEMO-001                |
+| Pidgin request (self-con, Calabar South, 250k, water for the compound)                   | Passed: AI read it as ₦250,000, self-contained, Calabar South, borehole water; Pidgin reply |
+| "Two-bedroom flat in Lekki with a swimming pool, 900k"                                   | Passed: "No demonstration listing meets every requirement."                                 |
+| Compare two homes from the results                                                       | Passed                                                                                      |
+| Save a home, see it on the saved page, remove it                                         | Passed                                                                                      |
+| Rent calculator example                                                                  | Passed: ₦470,000 to move in, ₦20,000 short                                                  |
+| Risk check, "asked to pay before seeing the property"                                    | Passed: "High caution advised"                                                              |
+| Neighbourhoods show "Information not yet verified"; `/search?q=12345`; browse page label | Passed                                                                                      |
+| Browser errors during the run                                                            | None                                                                                        |
+
 ## Not tested
 
-- The published site (not yet published) and any production deployment.
+- The published site beyond the single run above: no load, limit, timeout or accessibility test was repeated there.
 - Safari, WebKit and Firefox: not available in the test environment. Real phones.
 - Screen readers.
 - A real AI service outage (a real timeout was tested; an outage only simulated in automated tests).

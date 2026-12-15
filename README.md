@@ -121,27 +121,28 @@ Official sprint start: 14 December 2026, 16:00 WAT. The full record with commit 
 
 Full details in [TEST_REPORT.md](TEST_REPORT.md).
 
-| Check                                                                        | Result                                                                                 |
-| ---------------------------------------------------------------------------- | -------------------------------------------------------------------------------------- |
-| Automated tests (costs, request reading, matching, risk, server search path) | 44 of 44 passed                                                                        |
-| Type check and code rules                                                    | Passed                                                                                 |
-| English, two Pidgin, ambiguous, impossible-budget and no-match requests      | Passed in a browser with the live AI; no invented listing in any answer                |
-| Unknown feature (swimming pool, gym) and unknown place (Lekki)               | Passed: shown as unmet on every listing; "no listing meets every requirement"          |
-| Off-topic text                                                               | Passed: declined as not a housing request                                              |
-| Manipulation attempt                                                         | Passed: the AI refused, basic search took over, only real demonstration listings shown |
-| Real AI timeout (time limit lowered to 1 second)                             | Passed: basic search answered in 2 to 6 seconds with the "took too long" notice        |
-| Burst limit (lowered to 3) with 10 simultaneous searches                     | Passed: 3 reached the AI, 7 used basic search with the burst notice                    |
-| Global AI limit with 20 simultaneous searches (17:43, not repeated)          | Passed: exactly 5 of 5 remaining requests used AI; 15 used basic mode                  |
-| Identical request from a fresh browser with the allowance at 0               | Passed: served from the stored AI answer                                               |
-| 20, 50 and 100 simultaneous basic searches (development preview)             | No errors; median 0.73 s, 0.68 s, 0.98 s                                               |
-| Full visitor journey, calculator, risk check, compare, saved homes           | Passed                                                                                 |
-| Hand-typed and malformed page addresses (15 December)                        | Passed: normal page every time, no error page                                          |
-| Saved-homes cap: fresh browser on the same network at the cap (15 December)  | Passed: refused; works again when the cap is restored                                  |
-| Accessibility rules on 10 pages at desktop and phone width (axe-core)        | 0 violations after fixes                                                               |
-| Keyboard-only search                                                         | Passed                                                                                 |
-| Internal links                                                               | 41 checked, none broken                                                                |
-| Fresh-copy installation                                                      | Passed for install, tests and build                                                    |
-| Security scan (basic) and package scan                                       | No findings                                                                            |
+| Check                                                                                                         | Result                                                                                 |
+| ------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------- |
+| Automated tests (costs, request reading, matching, risk, server search path)                                  | 44 of 44 passed                                                                        |
+| Type check and code rules                                                                                     | Passed                                                                                 |
+| English, two Pidgin, ambiguous, impossible-budget and no-match requests                                       | Passed in a browser with the live AI; no invented listing in any answer                |
+| Unknown feature (swimming pool, gym) and unknown place (Lekki)                                                | Passed: shown as unmet on every listing; "no listing meets every requirement"          |
+| Off-topic text                                                                                                | Passed: declined as not a housing request                                              |
+| Manipulation attempt                                                                                          | Passed: the AI refused, basic search took over, only real demonstration listings shown |
+| Real AI timeout (time limit lowered to 1 second)                                                              | Passed: basic search answered in 2 to 6 seconds with the "took too long" notice        |
+| Burst limit (lowered to 3) with 10 simultaneous searches                                                      | Passed: 3 reached the AI, 7 used basic search with the burst notice                    |
+| Global AI limit with 20 simultaneous searches (17:43, not repeated)                                           | Passed: exactly 5 of 5 remaining requests used AI; 15 used basic mode                  |
+| Identical request from a fresh browser with the allowance at 0                                                | Passed: served from the stored AI answer                                               |
+| 20, 50 and 100 simultaneous basic searches (development preview)                                              | No errors; median 0.73 s, 0.68 s, 0.98 s                                               |
+| Full visitor journey, calculator, risk check, compare, saved homes                                            | Passed                                                                                 |
+| Hand-typed and malformed page addresses (15 December)                                                         | Passed: normal page every time, no error page                                          |
+| Saved-homes cap: fresh browser on the same network at the cap (15 December)                                   | Passed: refused; works again when the cap is restored                                  |
+| Published site: AI search in English and Pidgin, compare, save, calculator, risk check, sitemap (15 December) | Passed in one run without an account                                                   |
+| Accessibility rules on 10 pages at desktop and phone width (axe-core)                                         | 0 violations after fixes                                                               |
+| Keyboard-only search                                                                                          | Passed                                                                                 |
+| Internal links                                                                                                | 41 checked, none broken                                                                |
+| Fresh-copy installation                                                                                       | Passed for install, tests and build                                                    |
+| Security scan (basic) and package scan                                                                        | No findings                                                                            |
 
 ## Known limitations
 
@@ -153,7 +154,7 @@ Full details in [TEST_REPORT.md](TEST_REPORT.md).
 - A timed-out AI call may still be charged by the AI service.
 - Neighbourhood facts such as electricity, flood risk, safety and fares are not yet verified and are shown as such.
 - Basic search mode understands common keywords only.
-- Not yet published. Tested in Chromium only; Safari, Firefox, real phones and screen readers are untested.
+- Tested in Chromium only; Safari, Firefox, real phones and screen readers are untested. The published site was tested once (15 December); load and limit tests were run on the development preview only.
 
 ## Future roadmap
 

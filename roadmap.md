@@ -24,10 +24,10 @@
 ## Waiting on the owner
 
 - [x] Event name: Calabar Build Hackathon 2026
-- [ ] Connect GitHub (private repository) — Project settings → Git, needs explicit approval
-- [ ] Publish the app — needs separate authorization
-- [ ] Sitemap (list of pages for search engines) — add once the app is published and has a public address
-- [ ] Make the repository public — needs approval
+- [x] Connect GitHub (private repository) — done by the owner, `jivucoglobal-hash/rentwell-ai`
+- [x] Publish the app — published 15 Dec 2026, 18:21 WAT, https://pixel-perfect-replay-51758.lovable.app
+- [x] Sitemap (list of pages for search engines)
+- [ ] Make the repository public — authorized 15 Dec; only the owner can do it, in GitHub → Settings → Danger Zone → Change visibility
 - [ ] Verified neighbourhood facts — needs sources
 - [ ] Tests on Safari, Firefox, a real phone and a screen reader — need the owner's devices
 - [ ] Record the 4:50 video (script in DEMO_GUIDE.md) and submit
