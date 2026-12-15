@@ -8,6 +8,8 @@ Times are West Africa Time.
 
 - A hand-typed address holding only a number, such as `/search?q=12345`, `/properties?max=150000` or `/compare?codes=123`, showed an error page. The router reads such a value as a number, and the pages accepted text only. Address values are now read through `src/lib/search-params.ts`: numbers and true/false are read as the text that was typed, and anything else (a list, an object, an empty value) counts as not given, so the page shows its normal empty state. Found in the audit of 15 December.
 
+- When the database refuses a request (for example saving a listing code that does not exist), visitors now get a short plain message; the database's own wording goes to the server log only. Previously it was passed on and could name internal tables and rules (deep security scan of 15 December, 18:17, warning level). Applied to saved homes and to the listing and neighbourhood readers.
+
 ### Added
 
 - 3 automated tests for hand-typed addresses (44 in total).

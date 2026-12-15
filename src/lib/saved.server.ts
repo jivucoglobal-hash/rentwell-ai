@@ -12,7 +12,11 @@ export async function listSavedCodes(): Promise<string[]> {
     .select("property_code")
     .eq("visitor_id", visitorId)
     .order("created_at");
-  if (error) throw new Error(`Could not load saved homes: ${error.message}`);
+  if (error) {
+    // Database wording stays in the server log; it can name tables and rules.
+    console.error("Saved homes could not be loaded", error);
+    throw new Error("Could not load saved homes.");
+  }
   return data.map((r) => r.property_code);
 }
 
@@ -26,7 +30,10 @@ export async function setSaved(code: string, saved: boolean): Promise<string[]> 
       p_property_code: code,
       p_network_key: await usageKey(),
     });
-    if (error) throw new Error(`Could not save this home: ${error.message}`);
+    if (error) {
+      console.error("A home could not be saved", error);
+      throw new Error("Could not save this home.");
+    }
     if (outcome === "visitor_limit") throw new Error("You can save up to 50 homes.");
     if (outcome === "network_limit")
       throw new Error("Too many homes have been saved from this network.");
@@ -36,7 +43,10 @@ export async function setSaved(code: string, saved: boolean): Promise<string[]> 
       .delete()
       .eq("visitor_id", visitorId)
       .eq("property_code", code);
-    if (error) throw new Error(`Could not remove this home: ${error.message}`);
+    if (error) {
+      console.error("A home could not be removed", error);
+      throw new Error("Could not remove this home.");
+    }
   }
   const { data } = await supabaseAdmin
     .from("saved_properties")

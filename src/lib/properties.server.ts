@@ -50,7 +50,10 @@ function toProperty(row: Tables<"properties">): Property {
 
 export async function fetchProperties(): Promise<Property[]> {
   const { data, error } = await publicClient().from("properties").select("*").order("code");
-  if (error) throw new Error(`Could not load demonstration listings: ${error.message}`);
+  if (error) {
+    console.error("Could not load demonstration listings", error);
+    throw new Error("Could not load demonstration listings.");
+  }
   return data.map(toProperty);
 }
 
@@ -61,7 +64,10 @@ export async function fetchAvailableProperties(): Promise<Property[]> {
     .select("*")
     .eq("is_available", true)
     .order("code");
-  if (error) throw new Error(`Could not load demonstration listings: ${error.message}`);
+  if (error) {
+    console.error("Could not load demonstration listings", error);
+    throw new Error("Could not load demonstration listings.");
+  }
   return data.map(toProperty);
 }
 
@@ -71,12 +77,18 @@ export async function fetchProperty(code: string): Promise<Property | null> {
     .select("*")
     .eq("code", code)
     .maybeSingle();
-  if (error) throw new Error(`Could not load the listing: ${error.message}`);
+  if (error) {
+    console.error("Could not load the listing", error);
+    throw new Error("Could not load the listing.");
+  }
   return data ? toProperty(data) : null;
 }
 
 export async function fetchNeighbourhoods(): Promise<Neighbourhood[]> {
   const { data, error } = await publicClient().from("neighbourhoods").select("*").order("name");
-  if (error) throw new Error(`Could not load neighbourhoods: ${error.message}`);
+  if (error) {
+    console.error("Could not load neighbourhoods", error);
+    throw new Error("Could not load neighbourhoods.");
+  }
   return data.map((n) => ({ slug: n.slug, name: n.name, demoSummary: n.demo_summary }));
 }
